@@ -20,11 +20,11 @@ __metadata:
   linkType: hard
 
 "@babel/runtime-corejs3@npm:^7.23.2":
-  version: 7.28.4
-  resolution: "@babel/runtime-corejs3@npm:7.28.4"
+  version: 7.29.20
+  resolution: "@babel/runtime-corejs3@npm:7.29.20"
   dependencies:
-    core-js-pure: "npm:^3.43.0"
-  checksum: 10/99079931145c0606a9967fe002c3528ae237b759cee115fc97a5dc17101d5ccdf9a794fd4ce5d94c7e2e8ee1f9f6816fb50b4472e980b5e4dd878fbdfac02619
+    core-js-pure: "npm:^3.48.0"
+  checksum: 10/893af4d4494a45a6186deb5048ba0a835cbf3f05b6b46037c4dd02ba02767e047e54f29e2e2767e497bd4c51554d3f1d32b7f2911be52765349477f6b2063ccd
   languageName: node
   linkType: hard
 
@@ -2981,10 +2981,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"core-js-pure@npm:^3.43.0":
-  version: 3.44.0
-  resolution: "core-js-pure@npm:3.44.0"
-  checksum: 10/e1cda1abed0fe68e60a92e2a9c0f95fb18432f8597b8e06d441469385698fbca813eecbb81eaeaa1e7d7ebcfffb2718636415730d3805fd19baa6e0016d40f9e
+"core-js-pure@npm:^3.48.0":
+  version: 3.52.0
+  resolution: "core-js-pure@npm:3.52.0"
+  checksum: 10/bfee41d0f9a30e9d7bf29357544260c6a31669898cd99be65326d27ce3a257cedb65f7577bac72f94b5da709ebbd3577a24cd9e370d8177f6344657f6556dcd0
   languageName: node
   linkType: hard
 
