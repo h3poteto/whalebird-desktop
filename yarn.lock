@@ -19,12 +19,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime-corejs3@npm:^7.23.2":
-  version: 7.29.20
-  resolution: "@babel/runtime-corejs3@npm:7.29.20"
+"@babel/runtime-corejs3@npm:^8.0.0":
+  version: 8.1.8
+  resolution: "@babel/runtime-corejs3@npm:8.1.8"
   dependencies:
     core-js-pure: "npm:^3.48.0"
-  checksum: 10/893af4d4494a45a6186deb5048ba0a835cbf3f05b6b46037c4dd02ba02767e047e54f29e2e2767e497bd4c51554d3f1d32b7f2911be52765349477f6b2063ccd
+  checksum: 10/5e61c19fec84859458db1205751dacfc9fd726685bac51cfe073819e1aa45e75d8afcb4f32efca2eef4746b985b002583258ac664ea25b1a1081b3b8a6e3520e
   languageName: node
   linkType: hard
 
@@ -1733,7 +1733,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "Whalebird@workspace:."
   dependencies:
-    "@babel/runtime-corejs3": "npm:^7.23.2"
+    "@babel/runtime-corejs3": "npm:^8.0.0"
     "@emoji-mart/react": "npm:^1.1.1"
     "@eslint/eslintrc": "npm:^3.3.1"
     "@eslint/js": "npm:^9.23.0"
