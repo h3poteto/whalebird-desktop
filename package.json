@@ -38,7 +38,7 @@
     "system-font-families": "^0.6.0"
   },
   "devDependencies": {
-    "@babel/runtime-corejs3": "^7.23.2",
+    "@babel/runtime-corejs3": "^8.0.0",
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.23.0",
     "@types/node": "^24.0.0",
