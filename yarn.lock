@@ -1781,7 +1781,7 @@ __metadata:
     blurhash: "npm:^2.0.5"
     dayjs: "npm:^1.11.10"
     dexie: "npm:^4.0.0"
-    electron: "npm:44.9.3"
+    electron: "npm:45.8.3"
     electron-builder: "npm:26.18.0"
     electron-serve: "npm:^1.1.0"
     electron-store: "npm:^8.1.0"
@@ -3467,9 +3467,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:44.9.3":
-  version: 44.9.3
-  resolution: "electron@npm:44.9.3"
+"electron@npm:45.8.3":
+  version: 45.8.3
+  resolution: "electron@npm:45.8.3"
   dependencies:
     "@electron-internal/extract-zip": "npm:^1.0.1"
     "@electron/get": "npm:^5.0.0"
@@ -3477,7 +3477,7 @@ __metadata:
   bin:
     electron: cli.js
     install-electron: install.js
-  checksum: 10/361b55f4eba052b2bc6d22802e77e2e9d779d9ebcea5bf85cfa2b9ba3c7eca460f51a983b399547f606c1d5e2d11bd1df40ffcfc9c7db0c61309ce821e1233d6
+  checksum: 10/fb548e5717b4fb89a97726c132434ee32495d7613e322c324c7152a4771c8497fbf4bef6dd8eed2a81206a6931dafc10444ad16c7a757779e0d8fc19b96cc9d2
   languageName: node
   linkType: hard
 
