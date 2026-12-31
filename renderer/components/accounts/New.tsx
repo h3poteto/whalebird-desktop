@@ -74,12 +74,7 @@ export default function New(props: NewProps) {
     setLoading(true)
     if (!client || !appData) return
     const input = document.getElementById('authorization') as HTMLInputElement
-    let authorizationCode = null
-    if (appData.session_token) {
-      authorizationCode = appData.session_token
-    } else {
-      authorizationCode = input.value
-    }
+    const authorizationCode = appData.session_token ? appData.session_token : input.value
     const tokenData = await client.fetchAccessToken(appData.client_id, appData.client_secret, authorizationCode).catch(() => {
       setError(formatMessage({ id: 'accounts.new.token_error' }))
       return undefined
