@@ -183,6 +183,7 @@
     "follow": "追蹤",
     "unfollow": "取消追蹤",
     "open_original": "開啟原始頁面",
+    "list_memberships": "Add or Remove from lists",
     "block": "封鎖",
     "unblock": "解除封鎖",
     "mute": "靜音",
@@ -221,6 +222,14 @@
   },
   "thirdparty": {
     "title": "第三方授權條款"
+  },
+  "list_memberships": {
+    "title": "Add or Remove {user} from lists",
+    "close": "Close",
+    "empty": "There are no lists",
+    "load_failed": "Failed to load lists",
+    "add_failed": "Failed to add to the list. You may need to follow this user first",
+    "remove_failed": "Failed to remove from the list"
   },
   "report": {
     "title": "舉報 {user}",
