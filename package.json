@@ -29,6 +29,7 @@
     "blurhash": "^2.0.5",
     "dayjs": "^1.11.10",
     "dexie": "^4.0.0",
+    "dompurify": "^3.5.2",
     "electron-serve": "^3.0.0",
     "electron-store": "^12.0.0",
     "emoji-mart": "^5.5.2",

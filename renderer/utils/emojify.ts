@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify'
 import { Entity } from 'megalodon'
 
 const emojify = (str: string | any, customEmoji: Array<Entity.Emoji> = []): string | null => {
@@ -15,7 +16,7 @@ const emojify = (str: string | any, customEmoji: Array<Entity.Emoji> = []): stri
     result = result.replace(reg, replaceTag)
     return emoji
   })
-  return result
+  return DOMPurify.sanitize(result)
 }
 
 export default emojify
