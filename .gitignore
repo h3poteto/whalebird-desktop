@@ -7,3 +7,4 @@ tsconfig.tsbuildinfo
 .yarn/*
 !.yarn/releases
 profile/*
+AGENTS.md
