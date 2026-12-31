@@ -71,6 +71,6 @@
     "@mui/system/react-is": "^18.3.1",
     "@mui/utils/react-is": "^18.3.1"
   },
-  "packageManager": "yarn@4.9.1",
+  "packageManager": "yarn@4.19.0",
   "desktopName": "social.whalebird.app"
 }
