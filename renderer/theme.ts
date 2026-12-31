@@ -69,6 +69,11 @@ export const theme = createTheme({
   components: {
     MuiTextField: {
       defaultProps: { size: 'small', fullWidth: true }
+    },
+    MuiTabs: {
+      styleOverrides: {
+        root: ({ theme }) => ({ backgroundColor: theme.vars.palette.content.hover })
+      }
     }
   }
 })
