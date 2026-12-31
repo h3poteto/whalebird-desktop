@@ -151,6 +151,10 @@ export default function Settings(props: Props) {
       if (fontFamily) {
         setFontFamily(fontFamily)
       }
+      const theme = localStorage.getItem('theme')
+      if (theme) {
+        setTheme(theme)
+      }
       const proxyMode = localStorage.getItem('proxyMode')
       if (proxyMode) {
         setProxy(proxyMode as ProxyValue)
@@ -235,7 +239,11 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <TextField select onChange={e => fontFamilyChanged(e.target.value)} value={fontFamilies.includes(fontFamily) ? fontFamily : ''}>
+              <TextField
+                select
+                onChange={e => fontFamilyChanged(e.target.value)}
+                value={fontFamilies.includes(fontFamily) ? fontFamily : ''}
+              >
                 {fontFamilies.map((font, index) => (
                   <MenuItem key={index} value={font}>
                     {font}
