@@ -183,6 +183,7 @@
     "follow": "关注",
     "unfollow": "取消关注",
     "open_original": "打开原页面",
+    "list_memberships": "Add or Remove from lists",
     "block": "屏蔽",
     "unblock": "取消屏蔽",
     "mute": "静音",
@@ -221,6 +222,14 @@
   },
   "thirdparty": {
     "title": "第三方许可协议"
+  },
+  "list_memberships": {
+    "title": "Add or Remove {user} from lists",
+    "close": "Close",
+    "empty": "There are no lists",
+    "load_failed": "Failed to load lists",
+    "add_failed": "Failed to add to the list. You may need to follow this user first",
+    "remove_failed": "Failed to remove from the list"
   },
   "report": {
     "title": "举报 {user}",
