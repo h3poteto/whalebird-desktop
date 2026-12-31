@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from 'react-intl'
 import Timeline from './profile/Timeline'
 import Followings from './profile/Followings'
 import Followers from './profile/Followers'
+import ListMemberships from './profile/ListMemberships'
 import { findLink } from '@/utils/statusParser'
 import { Account } from '@/db'
 import { Avatar, Box, Button, IconButton, Menu, MenuItem, Tab, Tabs } from '@mui/material'
@@ -25,6 +26,7 @@ export default function Profile(props: Props) {
   const [detailAnchor, setDetailAnchor] = useState<HTMLElement | null>(null)
   const [activeTab, setActiveTab] = useState('timeline')
   const [domain, setDomain] = useState<string | null>(null)
+  const [openListMemberships, setOpenListMemberships] = useState(false)
   const { formatMessage } = useIntl()
 
   useEffect(() => {
@@ -155,6 +157,14 @@ export default function Profile(props: Props) {
                   >
                     <FormattedMessage id="profile.open_original" />
                   </MenuItem>
+                  <MenuItem
+                    onClick={() => {
+                      setOpenListMemberships(true)
+                      setDetailAnchor(null)
+                    }}
+                  >
+                    <FormattedMessage id="profile.list_memberships" />
+                  </MenuItem>
                   {relationship.blocking ? (
                     <MenuItem
                       onClick={() => {
@@ -272,6 +282,7 @@ export default function Profile(props: Props) {
               {activeTab === 'followers' && <Followers client={props.client} user_id={props.user_id} />}
             </Box>
           </div>
+          <ListMemberships open={openListMemberships} close={() => setOpenListMemberships(false)} user={user} client={props.client} />
         </>
       )}
     </Box>
