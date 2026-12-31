@@ -183,6 +183,7 @@
     "follow": "フォロー",
     "unfollow": "フォローを解除",
     "open_original": "元のページを開く",
+    "list_memberships": "Add or Remove from lists",
     "block": "ブロック",
     "unblock": "ブロックを解除",
     "mute": "ミュート",
@@ -221,6 +222,14 @@
   },
   "thirdparty": {
     "title": "サードパーティのライセンス"
+  },
+  "list_memberships": {
+    "title": "Add or Remove {user} from lists",
+    "close": "Close",
+    "empty": "There are no lists",
+    "load_failed": "Failed to load lists",
+    "add_failed": "Failed to add to the list. You may need to follow this user first",
+    "remove_failed": "Failed to remove from the list"
   },
   "report": {
     "title": "{user} を通報",
