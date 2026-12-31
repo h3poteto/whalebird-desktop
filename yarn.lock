@@ -4156,13 +4156,13 @@ __metadata:
   linkType: hard
 
 "eslint-config-prettier@npm:^10.0.0":
-  version: 10.2.0
-  resolution: "eslint-config-prettier@npm:10.2.0"
+  version: 10.3.0
+  resolution: "eslint-config-prettier@npm:10.3.0"
   peerDependencies:
     eslint: ">=7.0.0"
   bin:
     eslint-config-prettier: bin/cli.js
-  checksum: 10/b9ced6e85464bd425786532e70b5e84f4e418e13adfe195af773c3a2ce3c25c544e36b2bf7a24a8f9544a74e9840dcb5ec9c9be5daf328ef61613ca3a6bf661b
+  checksum: 10/6d24cbf17a0261aff7d97478cff57edee48afc4878985f4c0bb48a3d38eeae73604053c75c86b3dacc8ff7ff03ce0309b02d40c70b53c1a12a4ab9bf0e939f11
   languageName: node
   linkType: hard
 
