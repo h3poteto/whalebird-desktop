@@ -251,19 +251,8 @@ export default function Timeline(props: Props) {
   const loadMore = useCallback(async () => {
     if (reached) return
     console.debug('appending')
-    let maxId = null
-    switch (props.timeline) {
-      case 'favourites':
-      case 'bookmarks':
-        if (!nextMaxId) {
-          return
-        }
-        maxId = nextMaxId
-        break
-      default:
-        maxId = statuses[statuses.length - 1].id
-        break
-    }
+    const maxId =
+      (props.timeline === 'favourites' || props.timeline === 'bookmarks') && nextMaxId ? nextMaxId : statuses[statuses.length - 1].id
 
     const append = await loadTimeline(props.timeline, props.client, maxId)
     if (append.length === 0) {
