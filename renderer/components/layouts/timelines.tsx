@@ -39,7 +39,7 @@ type LayoutProps = {
 export type Timeline = {
   id: string
   title: string
-  icon: JSX.Element
+  icon: React.JSX.Element
   path: string
 }
 
