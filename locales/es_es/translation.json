@@ -183,6 +183,7 @@
     "follow": "Seguir",
     "unfollow": "Dejar de seguir",
     "open_original": "Abrir página original",
+    "list_memberships": "Add or Remove from lists",
     "block": "Bloquear",
     "unblock": "Desbloquear",
     "mute": "Silenciar",
@@ -221,6 +222,14 @@
   },
   "thirdparty": {
     "title": "Licencias de terceros"
+  },
+  "list_memberships": {
+    "title": "Add or Remove {user} from lists",
+    "close": "Close",
+    "empty": "There are no lists",
+    "load_failed": "Failed to load lists",
+    "add_failed": "Failed to add to the list. You may need to follow this user first",
+    "remove_failed": "Failed to remove from the list"
   },
   "report": {
     "title": "Reportar {user}",
