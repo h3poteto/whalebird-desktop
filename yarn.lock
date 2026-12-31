@@ -2065,7 +2065,7 @@ __metadata:
     react-intl: "npm:^13.0.0"
     react-virtuoso: "npm:^4.6.2"
     sanitize-html: "npm:^2.17.5"
-    sass: "npm:^1.71.1"
+    sass: "npm:^2.0.0"
     system-font-families: "npm:^0.6.0"
     typescript: "npm:^6.0.3"
   languageName: unknown
@@ -7827,9 +7827,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.71.1":
-  version: 1.109.0
-  resolution: "sass@npm:1.109.0"
+"sass@npm:^2.0.0":
+  version: 2.3.0
+  resolution: "sass@npm:2.3.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -7840,7 +7840,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/7ad04d771fabe06738d32e865ab6f0c7f35dd93cac29fc5ea2a5ca6ad8f54fcec1612f66f2bb5650cf33bdf679eb654531d193679e3d91d0516d012c14495ac0
+  checksum: 10/d8d120516704a3bcf76f561e842fa81a3d3bc75786c6ed9fcffd65235e42338f2c0defa9dd83e5f9f4d6697389f3d33b14e465719c2c379a401a725d28062761
   languageName: node
   linkType: hard
 
