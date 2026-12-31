@@ -8,9 +8,11 @@ import Quote from './Quote'
 import Poll from './Poll'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { useRouter } from 'next/router'
-import { useState } from 'react'
+import { MouseEventHandler, useState } from 'react'
+import { findLink } from '@/utils/statusParser'
 import { Account } from '@/db'
 import { Avatar, Box, List, ListItemButton, Paper } from '@mui/material'
+import { invoke } from '@/utils/invoke'
 
 type Props = {
   status: Entity.Status
@@ -34,6 +36,18 @@ export default function Conversation(props: Props) {
 
   const openUser = (id: string) => {
     router.push({ query: { id: router.query.id, timeline: router.query.timeline, user_id: id, detail: true } })
+  }
+
+  const statusClicked: MouseEventHandler<HTMLDivElement> = e => {
+    const url = findLink(e.target as HTMLElement, 'status-body')
+    if (url) {
+      invoke('open-browser', url)
+      e.preventDefault()
+      e.stopPropagation()
+      return
+    }
+
+    openStatus()
   }
 
   if (
@@ -101,7 +115,7 @@ export default function Conversation(props: Props) {
             </Box>
           </Box>
           <Box className="status-body" sx={{ color: 'content.secondary' }}>
-            <Body sx={{ my: 1 }} status={status} spoilered={spoilered} setSpoilered={setSpoilered} onClick={() => openStatus()} />
+            <Body sx={{ my: 1 }} status={status} spoilered={spoilered} setSpoilered={setSpoilered} onClick={statusClicked} />
           </Box>
           {!spoilered && (
             <>

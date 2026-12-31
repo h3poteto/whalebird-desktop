@@ -1,5 +1,6 @@
 import { Entity, MegalodonInterface } from 'megalodon'
 import dayjs from 'dayjs'
+import DOMPurify from 'dompurify'
 import emojify from '@/utils/emojify'
 import Body from '../status/Body'
 import Poll from '../status/Poll'
@@ -225,7 +226,7 @@ const actionIcon = (notification: Entity.Notification) => {
         } else {
           return (
             <Box sx={{ width: 20, mr: 1, ml: 'auto' }}>
-              <span dangerouslySetInnerHTML={{ __html: notification.reaction.name }} />
+              <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(notification.reaction.name) }} />
             </Box>
           )
         }
