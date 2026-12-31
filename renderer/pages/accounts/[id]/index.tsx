@@ -1,4 +1,4 @@
-import { Spinner } from '@material-tailwind/react'
+import { CircularProgress } from '@mui/material'
 import { useRouter } from 'next/router'
 
 export default function Account() {
@@ -14,7 +14,7 @@ export default function Account() {
 
   return (
     <div className="h-screen w-full flex justify-center items-center">
-      <Spinner />
+      <CircularProgress size={24} />
     </div>
   )
 }

@@ -8,7 +8,7 @@ import Detail from '../detail/Detail'
 import { useRouter } from 'next/router'
 import Compose from '../compose/Compose'
 import { useHotkeys } from 'react-hotkeys-hook'
-import { Input, Spinner, Menu, MenuHandler, MenuList, MenuItem, Switch } from '@material-tailwind/react'
+import { CircularProgress, FormControlLabel, InputBase, Popover, Switch } from '@mui/material'
 import parse from 'parse-link-header'
 import { FaRotateRight, FaEllipsisVertical } from 'react-icons/fa6'
 
@@ -26,6 +26,7 @@ export default function Timeline(props: Props) {
   const [statuses, setStatuses] = useState<Array<Entity.Status>>([])
   const [unreads, setUnreads] = useState<Array<Entity.Status>>([])
   const [firstItemIndex, setFirstItemIndex] = useState(TIMELINE_MAX_STATUSES)
+  const [optionsAnchor, setOptionsAnchor] = useState<HTMLElement | null>(null)
   const [composeHeight, setComposeHeight] = useState(120)
   const [list, setList] = useState<Entity.List | null>(null)
   const [tag, setTag] = useState<Entity.Tag | null>(null)
@@ -322,12 +323,9 @@ export default function Timeline(props: Props) {
           </div>
           <div className="text-xs flex">
             <form onSubmit={ev => search(ev)}>
-              <Input
-                type="text"
-                color="blue-gray"
+              <InputBase
                 placeholder={formatMessage({ id: 'timeline.search' })}
-                containerProps={{ className: 'h-7' }}
-                className="!py-1 !px-2 !text-xs placeholder:opacity-100 text-white"
+                className="h-7 px-2 text-xs text-white border border-blue-gray-200 rounded-md"
               />
             </form>
             <div>
@@ -335,31 +333,25 @@ export default function Timeline(props: Props) {
                 <FaRotateRight />
               </button>
             </div>
-            <Menu dismiss={{ itemPress: false }}>
-              <MenuHandler>
-                <button className="text-gray-400 text-base py-1 px-2" title={formatMessage({ id: 'timeline.options.title' })}>
-                  <FaEllipsisVertical />
-                </button>
-              </MenuHandler>
-              <MenuList className="overflow-hidden">
-                <MenuItem className="p-2">
-                  <Switch
-                    checked={showBoosts}
-                    onChange={e => toggleShowBoosts(e.target.checked)}
-                    color="blue"
-                    label={formatMessage({ id: 'timeline.options.show_boosts' })}
-                  />
-                </MenuItem>
-                <MenuItem className="p-2">
-                  <Switch
-                    checked={showReplies}
-                    onChange={e => toggleShowReplies(e.target.checked)}
-                    color="blue"
-                    label={formatMessage({ id: 'timeline.options.show_replies' })}
-                  />
-                </MenuItem>
-              </MenuList>
-            </Menu>
+            <button
+              className="text-gray-400 text-base py-1 px-2"
+              title={formatMessage({ id: 'timeline.options.title' })}
+              onClick={e => setOptionsAnchor(e.currentTarget)}
+            >
+              <FaEllipsisVertical />
+            </button>
+            <Popover open={optionsAnchor !== null} anchorEl={optionsAnchor} onClose={() => setOptionsAnchor(null)}>
+              <div className="flex flex-col px-4 py-2">
+                <FormControlLabel
+                  control={<Switch checked={showBoosts} onChange={e => toggleShowBoosts(e.target.checked)} />}
+                  label={formatMessage({ id: 'timeline.options.show_boosts' })}
+                />
+                <FormControlLabel
+                  control={<Switch checked={showReplies} onChange={e => toggleShowReplies(e.target.checked)} />}
+                  label={formatMessage({ id: 'timeline.options.show_replies' })}
+                />
+              </div>
+            </Popover>
           </div>
         </div>
         <div className="overflow-x-hidden" style={{ height: 'calc(100% - 50px)' }}>
@@ -392,7 +384,7 @@ export default function Timeline(props: Props) {
             />
           ) : (
             <div className="w-full pt-6" style={{ height: `calc(100% - ${composeHeight}px)` }}>
-              <Spinner className="m-auto" />
+              <CircularProgress size={24} className="block m-auto" />
             </div>
           )}
 

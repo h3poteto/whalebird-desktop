@@ -2,7 +2,7 @@ import { Entity } from 'megalodon'
 import { Dispatch, HTMLAttributes, SetStateAction } from 'react'
 import emojify from '@/utils/emojify'
 import { FormattedMessage } from 'react-intl'
-import { Button } from '@material-tailwind/react'
+import { Button } from '@mui/material'
 
 type Props = {
   status: Entity.Status
@@ -24,7 +24,7 @@ export default function Body(props: Props) {
             dangerouslySetInnerHTML={{ __html: emojify(props.status.spoiler_text, props.status.emojis) }}
             onClick={props.onClick}
           />
-          <Button size="sm" onClick={() => setSpoilered(current => !current)} variant="outlined" color="blue-gray">
+          <Button size="small" onClick={() => setSpoilered(current => !current)} variant="outlined" color="inherit">
             {spoilered ? <FormattedMessage id="timeline.status.show_more" /> : <FormattedMessage id="timeline.status.show_less" />}
           </Button>
         </div>

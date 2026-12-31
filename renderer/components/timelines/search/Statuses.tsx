@@ -2,7 +2,7 @@ import { Entity, MegalodonInterface } from 'megalodon'
 import { Virtuoso } from 'react-virtuoso'
 import Status from '../status/Status'
 import { Account } from '@/db'
-import { Spinner } from '@material-tailwind/react'
+import { CircularProgress } from '@mui/material'
 
 type Props = {
   client: MegalodonInterface
@@ -37,7 +37,7 @@ export default function Statuses(props: Props) {
           <>
             {props.loading && (
               <div className="py-4">
-                <Spinner className="m-auto" />
+                <CircularProgress size={24} className="block m-auto" />
               </div>
             )}
           </>

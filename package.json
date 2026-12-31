@@ -20,7 +20,12 @@
   },
   "dependencies": {
     "@emoji-mart/react": "^1.1.1",
-    "@material-tailwind/react": "^2.1.8",
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/server": "^11.11.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@mui/material-nextjs": "^9.6.0",
     "blurhash": "^2.0.5",
     "dayjs": "^1.11.10",
     "dexie": "^4.0.0",
@@ -63,6 +68,11 @@
     "sass": "^1.71.1",
     "tailwindcss": "^3.3.3",
     "typescript": "^6.0.3"
+  },
+  "resolutions": {
+    "@mui/material/react-is": "^18.3.1",
+    "@mui/system/react-is": "^18.3.1",
+    "@mui/utils/react-is": "^18.3.1"
   },
   "packageManager": "yarn@4.9.1",
   "desktopName": "social.whalebird.app"

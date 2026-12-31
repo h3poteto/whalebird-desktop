@@ -1,8 +1,8 @@
 import generator, { MegalodonInterface, OAuth, detector } from 'megalodon'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { FormEvent, useState } from 'react'
 import { db } from '@/db'
 import { FormattedMessage, useIntl } from 'react-intl'
-import { Alert, Button, Dialog, DialogBody, DialogHeader, IconButton, Input, Spinner, Typography } from '@material-tailwind/react'
+import { Alert, Button, CircularProgress, Dialog, DialogContent, DialogTitle, IconButton, TextField, Typography } from '@mui/material'
 import { invoke } from '@/utils/invoke'
 import { FaClipboard } from 'react-icons/fa6'
 
@@ -20,8 +20,6 @@ export default function New(props: NewProps) {
   const [loading, setLoading] = useState(false)
 
   const { formatMessage } = useIntl()
-  const domainFormRef = useRef<HTMLFormElement>(null)
-  const authorizeFormRef = useRef<HTMLFormElement>(null)
 
   const close = () => {
     setSNS(null)
@@ -62,21 +60,10 @@ export default function New(props: NewProps) {
     invoke('open-browser', appData.url)
   }
 
-  const handleDomainSubmit = useCallback(
-    (e: SubmitEvent) => {
-      e.preventDefault()
-      checkDomain()
-    },
-    [checkDomain]
-  )
-
-  useEffect(() => {
-    domainFormRef.current?.addEventListener('submit', handleDomainSubmit)
-
-    return () => {
-      domainFormRef.current?.removeEventListener('submit', handleDomainSubmit)
-    }
-  }, [props.opened, sns])
+  const handleDomainSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    checkDomain()
+  }
 
   const copyText = (text: string) => {
     navigator.clipboard.writeText(text)
@@ -129,51 +116,40 @@ export default function New(props: NewProps) {
     close()
   }
 
-  const handleAuthorizeSubmit = useCallback(
-    (e: SubmitEvent) => {
-      e.preventDefault()
-      authorize()
-    },
-    [authorize]
-  )
-
-  useEffect(() => {
-    authorizeFormRef.current?.addEventListener('submit', handleAuthorizeSubmit)
-
-    return () => {
-      authorizeFormRef.current?.removeEventListener('submit', handleAuthorizeSubmit)
-    }
-  }, [props.opened, appData])
+  const handleAuthorizeSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    authorize()
+  }
 
   return (
     <>
-      <Dialog open={props.opened} handler={close} size="xs">
-        <DialogHeader>
+      <Dialog open={props.opened} onClose={close} maxWidth="xs" fullWidth>
+        <DialogTitle>
           <FormattedMessage id="accounts.new.title" />
-        </DialogHeader>
-        <DialogBody>
+        </DialogTitle>
+        <DialogContent>
           {error && (
-            <Alert color="red">
+            <Alert severity="error" variant="filled" className="mb-2">
               <span>{error}</span>
             </Alert>
           )}
           <div>
             {sns === null ? (
-              <form className="flex max-w-md flex-col gap-2" ref={domainFormRef}>
+              <form className="flex max-w-md flex-col gap-2" onSubmit={handleDomainSubmit}>
                 <div className="block">
                   <Typography>
                     <FormattedMessage id="accounts.new.domain" />
                   </Typography>
                 </div>
-                <Input type="text" color="blue-gray" id="domain" placeholder="mastodon.social" />
-                <Button onClick={checkDomain} loading={loading} color="blue">
+                <TextField id="domain" placeholder="mastodon.social" autoFocus />
+                <Button type="submit" variant="contained" loading={loading}>
                   <FormattedMessage id="accounts.new.sign_in" />
                 </Button>
               </form>
             ) : (
               <>
                 {appData ? (
-                  <form className="flex max-w-md flex-col gap-2" ref={authorizeFormRef}>
+                  <form className="flex max-w-md flex-col gap-2" onSubmit={handleAuthorizeSubmit}>
                     <div>
                       <Typography>
                         <FormattedMessage id="accounts.new.authorization_url" />
@@ -184,9 +160,8 @@ export default function New(props: NewProps) {
                         {appData.url}
                       </span>
                       <IconButton
-                        size="sm"
-                        variant="text"
-                        color="blue"
+                        size="small"
+                        color="primary"
                         title={formatMessage({ id: 'accounts.new.copy_authorization_url' })}
                         onClick={() => copyText(appData.url)}
                       >
@@ -205,27 +180,27 @@ export default function New(props: NewProps) {
                           <Typography>
                             <FormattedMessage id="accounts.new.authorization_code" />
                           </Typography>
-                          <Typography variant="small">
+                          <Typography variant="body2">
                             <FormattedMessage id="accounts.new.authorization_helper" />
                           </Typography>
                         </div>
-                        <Input id="authorization" color="blue-gray" type="text" />
+                        <TextField id="authorization" autoFocus />
                       </>
                     )}
 
-                    <Button onClick={authorize} disabled={loading} color="blue">
+                    <Button type="submit" variant="contained" disabled={loading}>
                       <FormattedMessage id="accounts.new.authorize" />
                     </Button>
                   </form>
                 ) : (
                   <div className="text-center pt-2">
-                    <Spinner className="m-auto" />
+                    <CircularProgress size={24} className="block m-auto" />
                   </div>
                 )}
               </>
             )}
           </div>
-        </DialogBody>
+        </DialogContent>
       </Dialog>
     </>
   )

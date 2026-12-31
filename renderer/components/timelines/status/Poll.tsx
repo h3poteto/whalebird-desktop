@@ -1,4 +1,4 @@
-import { Button, Checkbox, Progress, Radio } from '@material-tailwind/react'
+import { Button, Checkbox, FormControlLabel, LinearProgress, Radio, RadioGroup } from '@mui/material'
 import dayjs from 'dayjs'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { HTMLAttributes } from 'react'
@@ -36,13 +36,13 @@ function SimplePoll(props: Props) {
   }
   return (
     <div className={props.className + ' my-2'}>
-      {props.poll.options.map((option, index) => (
-        <div key={index} className="flex items-center gap-2 my-2 pl-1">
-          <Radio id={option.title} name={props.poll.id} value={option.title} label={option.title} />
-        </div>
-      ))}
+      <RadioGroup name={props.poll.id}>
+        {props.poll.options.map((option, index) => (
+          <FormControlLabel key={index} value={option.title} control={<Radio id={option.title} size="small" />} label={option.title} />
+        ))}
+      </RadioGroup>
       <div className="flex gap-2 items-center mt-2">
-        <Button size="sm" color="teal" onClick={vote} variant="outlined">
+        <Button size="small" color="secondary" onClick={vote} variant="outlined">
           <FormattedMessage id="timeline.status.poll.vote" />
         </Button>
         <div>
@@ -74,12 +74,12 @@ function MultiplePoll(props: Props) {
   return (
     <div className={props.className + ' my-2'}>
       {props.poll.options.map((option, index) => (
-        <div key={index} className="flex items-center gap-2 my-2 pl-1">
-          <Checkbox id={option.title} label={option.title} />
+        <div key={index}>
+          <FormControlLabel control={<Checkbox id={option.title} size="small" />} label={option.title} />
         </div>
       ))}
       <div className="flex gap-2 items-center mt-2">
-        <Button size="sm" color="teal" onClick={vote} variant="outlined">
+        <Button size="small" color="secondary" onClick={vote} variant="outlined">
           <FormattedMessage id="timeline.status.poll.vote" />
         </Button>
         <div>
@@ -100,11 +100,11 @@ function PollResult(props: Props) {
         <div key={index}>
           <span className="pr-2">{percent(option.votes_count ?? 0, props.poll.votes_count)}%</span>
           <span>{option.title}</span>
-          <Progress value={percent(option.votes_count ?? 0, props.poll.votes_count)} color="blue" />
+          <LinearProgress variant="determinate" value={percent(option.votes_count ?? 0, props.poll.votes_count)} />
         </div>
       ))}
       <div className="flex gap-2 items-center mt-2">
-        <Button size="sm" color="teal" onClick={props.onRefresh} variant="outlined">
+        <Button size="small" color="secondary" onClick={props.onRefresh} variant="outlined">
           <FormattedMessage id="timeline.status.poll.refresh" />
         </Button>
         <div>

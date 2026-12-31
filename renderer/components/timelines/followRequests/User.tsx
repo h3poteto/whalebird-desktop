@@ -1,5 +1,5 @@
 import emojify from '@/utils/emojify'
-import { Avatar } from '@material-tailwind/react'
+import { Avatar } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
@@ -34,7 +34,7 @@ export default function User(props: Props) {
       <div className="flex justify-between">
         <div className="flex" onClick={() => openUser(`${props.user.id}`)}>
           <div className="p2 cursor-pointer" style={{ width: '56px' }}>
-            <Avatar src={props.user.avatar} />
+            <Avatar src={props.user.avatar} sx={{ width: 48, height: 48 }} />
           </div>
           <div>
             <p

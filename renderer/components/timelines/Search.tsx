@@ -1,4 +1,4 @@
-import { Input, Tab, TabPanel, Tabs, TabsBody, TabsHeader } from '@material-tailwind/react'
+import { InputAdornment, Tab, Tabs, TextField } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { FormEvent, useEffect, useState } from 'react'
@@ -79,51 +79,48 @@ export default function Search(props: Props) {
         <section className={`h-full ${timelineClass()}`}>
           <div className="w-full theme-text-primary p-2 flex justify-center" style={{ height: '56px' }}>
             <form onSubmit={ev => submit(ev)}>
-              <Input
-                type="text"
-                color="blue-gray"
+              <TextField
                 placeholder={formatMessage({ id: 'timeline.search' })}
-                className="placeholder:opacity-100"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                icon={<FaMagnifyingGlass />}
+                slotProps={{
+                  input: {
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <FaMagnifyingGlass />
+                      </InputAdornment>
+                    )
+                  }
+                }}
               />
             </form>
           </div>
-          <Tabs value={activeTab} style={{ height: 'calc(100% - 56px)' }}>
-            <TabsHeader
-              indicatorProps={{
-                className: 'bg-blue-gray-50 dark:bg-blue-gray-900 border-b-2 border-blue-400 dark:border-blue-600 shadow-none rounded-none'
-              }}
-            >
-              <Tab value="statuses" onClick={() => setActiveTab('statuses')}>
-                <FormattedMessage id="search.statuses" />
-              </Tab>
-              <Tab value="accounts" onClick={() => setActiveTab('accounts')}>
-                <FormattedMessage id="search.accounts" />
-              </Tab>
-              <Tab value="hashtags" onClick={() => setActiveTab('hashtags')}>
-                <FormattedMessage id="search.hashtags" />
-              </Tab>
-            </TabsHeader>
-            <TabsBody style={{ height: 'calc(100% - 35px)' }}>
-              <TabPanel value="statuses" className="h-full p-0">
-                <Statuses
-                  statuses={results.statuses}
-                  client={props.client}
-                  account={props.account}
-                  openMedia={props.openMedia}
-                  loading={loading}
-                />
-              </TabPanel>
-              <TabPanel value="accounts">
-                <Accounts users={results.accounts} loading={loading} />
-              </TabPanel>
-              <TabPanel value="hashtags">
-                <Hashtags hashtags={results.hashtags} loading={loading} />
-              </TabPanel>
-            </TabsBody>
+          <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth">
+            <Tab value="statuses" label={<FormattedMessage id="search.statuses" />} />
+            <Tab value="accounts" label={<FormattedMessage id="search.accounts" />} />
+            <Tab value="hashtags" label={<FormattedMessage id="search.hashtags" />} />
           </Tabs>
+          <div className="overflow-y-auto" style={{ height: 'calc(100% - 56px - 48px)' }}>
+            {activeTab === 'statuses' && (
+              <Statuses
+                statuses={results.statuses}
+                client={props.client}
+                account={props.account}
+                openMedia={props.openMedia}
+                loading={loading}
+              />
+            )}
+            {activeTab === 'accounts' && (
+              <div className="p-4">
+                <Accounts users={results.accounts} loading={loading} />
+              </div>
+            )}
+            {activeTab === 'hashtags' && (
+              <div className="p-4">
+                <Hashtags hashtags={results.hashtags} loading={loading} />
+              </div>
+            )}
+          </div>
         </section>
         <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
       </div>

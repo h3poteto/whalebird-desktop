@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Virtuoso } from 'react-virtuoso'
 import Notification from './notification/Notification'
-import { Spinner } from '@material-tailwind/react'
+import { CircularProgress } from '@mui/material'
 import { useRouter } from 'next/router'
 import Detail from '../detail/Detail'
 import { Marker } from '@/entities/marker'
@@ -243,7 +243,7 @@ export default function Notifications(props: Props) {
             />
           ) : (
             <div className="w-full pt-6" style={{ height: '100%' }}>
-              <Spinner className="m-auto" />
+              <CircularProgress size={24} className="block m-auto" />
             </div>
           )}
         </div>

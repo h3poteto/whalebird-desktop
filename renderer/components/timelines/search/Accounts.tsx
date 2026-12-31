@@ -1,4 +1,4 @@
-import { Avatar, Spinner } from '@material-tailwind/react'
+import { Avatar, CircularProgress } from '@mui/material'
 import { Entity } from 'megalodon'
 import emojify from '@/utils/emojify'
 import { useRouter } from 'next/router'
@@ -28,7 +28,7 @@ export default function Accounts(props: Props) {
           <>
             {props.loading && (
               <div className="py-4">
-                <Spinner className="m-auto" />
+                <CircularProgress size={24} className="block m-auto" />
               </div>
             )}
           </>
@@ -48,7 +48,7 @@ function User(props: UserProps) {
     <div className="border-b border-gray-200 dark:border-gray-700 mr-2 py-1">
       <div className="flex" onClick={() => props.openUser(props.user.id)}>
         <div className="p2 cursor-pointer" style={{ width: '56px' }}>
-          <Avatar src={props.user.avatar} />
+          <Avatar src={props.user.avatar} sx={{ width: 48, height: 48 }} />
         </div>
         <div>
           <p

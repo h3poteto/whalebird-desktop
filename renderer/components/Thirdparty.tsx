@@ -1,4 +1,4 @@
-import { Dialog, DialogBody, DialogHeader, List, ListItem } from '@material-tailwind/react'
+import { Dialog, DialogContent, DialogTitle, List, ListItem } from '@mui/material'
 import { FormattedMessage } from 'react-intl'
 import licenses from '../thirdparty.json'
 
@@ -9,11 +9,11 @@ type Props = {
 
 export default function Thirdparty(props: Props) {
   return (
-    <Dialog open={props.opened} handler={props.close} size="md">
-      <DialogHeader>
+    <Dialog open={props.opened} onClose={props.close} maxWidth="md" fullWidth>
+      <DialogTitle>
         <FormattedMessage id="thirdparty.title" />
-      </DialogHeader>
-      <DialogBody className="h-[42rem] overflow-scroll timeline-scrollable">
+      </DialogTitle>
+      <DialogContent className="h-[42rem] timeline-scrollable">
         <List>
           {Object.keys(licenses).map(key => (
             <ListItem key={key} className="flex justify-between">
@@ -22,7 +22,7 @@ export default function Thirdparty(props: Props) {
             </ListItem>
           ))}
         </List>
-      </DialogBody>
+      </DialogContent>
     </Dialog>
   )
 }

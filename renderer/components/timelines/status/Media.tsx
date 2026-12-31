@@ -1,4 +1,4 @@
-import { Button } from '@material-tailwind/react'
+import { Button } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useState } from 'react'
 import { FaArrowUpRightFromSquare, FaEyeSlash } from 'react-icons/fa6'
@@ -21,7 +21,7 @@ export default function Media(props: Props) {
     return (
       <div className="relative">
         {sensitive ? (
-          <Button size="sm" onClick={() => setSensitive(false)} variant="outlined" className="my-1" color="blue-gray">
+          <Button size="small" onClick={() => setSensitive(false)} variant="outlined" className="my-1" color="inherit">
             <FormattedMessage id="timeline.status.cw" />
           </Button>
         ) : (

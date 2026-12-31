@@ -1,4 +1,4 @@
-import { Spinner } from '@material-tailwind/react'
+import { CircularProgress } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useRouter } from 'next/router'
 import { FaHashtag } from 'react-icons/fa6'
@@ -28,7 +28,7 @@ export default function Hashtags(props: Props) {
           <>
             {props.loading && (
               <div className="py-4">
-                <Spinner className="m-auto" />
+                <CircularProgress size={24} className="block m-auto" />
               </div>
             )}
           </>

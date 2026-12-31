@@ -12,7 +12,7 @@ import { useRouter } from 'next/router'
 import { MouseEventHandler, useState } from 'react'
 import { findAccount, findLink, ParsedAccount, accountMatch, findTag } from '@/utils/statusParser'
 import { Account } from '@/db'
-import { Avatar, List, ListItem, Card as MaterialCard } from '@material-tailwind/react'
+import { Avatar, List, ListItemButton, Paper } from '@mui/material'
 import { invoke } from '@/utils/invoke'
 
 type Props = {
@@ -156,16 +156,16 @@ export default function Status(props: Props) {
             </>
           )}
           <div className="fixed hidden context-menu z-50" id={`context-${status.id}`}>
-            <MaterialCard className="rounded-md bg-white dark:bg-gray-800">
+            <Paper className="rounded-md bg-white dark:bg-gray-800">
               <List className="my-2 p-0">
-                <ListItem className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
+                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
                   <FormattedMessage id="timeline.status.context_menu.copy_link" />
-                </ListItem>
-                <ListItem className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
+                </ListItemButton>
+                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
                   <FormattedMessage id="timeline.status.context_menu.open_detail" />
-                </ListItem>
+                </ListItemButton>
               </List>
-            </MaterialCard>
+            </Paper>
           </div>
 
           <Actions status={status} client={props.client} account={props.account} onRefresh={onRefresh} />
@@ -188,7 +188,7 @@ const rebloggedHeader = (status: Entity.Status, alt: string) => {
     return (
       <div className="flex text-gray-600 dark:text-gray-500">
         <div className="grid justify-items-end pr-2" style={{ width: '40px' }}>
-          <Avatar src={status.account.avatar} size="xs" variant="rounded" alt={alt} />
+          <Avatar src={status.account.avatar} variant="rounded" alt={alt} sx={{ width: 24, height: 24 }} />
         </div>
         <div style={{ width: 'calc(100% - 40px)' }}>
           <FormattedMessage id="timeline.status.boosted" values={{ user: status.account.username }} />

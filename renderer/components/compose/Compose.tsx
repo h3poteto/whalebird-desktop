@@ -1,4 +1,4 @@
-import { ChangeEvent, Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction, useEffect, useRef, useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
 import {
   FaEnvelope,
@@ -15,26 +15,14 @@ import {
 } from 'react-icons/fa6'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useToast } from '@/provider/toast'
-import Picker from '@emoji-mart/react'
-import { data } from '@/utils/emojiData'
+import EmojiPicker from '@/components/EmojiPicker'
 import EditMedia from './EditMedia'
-import {
-  Button,
-  Checkbox,
-  IconButton,
-  Input,
-  List,
-  ListItem,
-  Option,
-  Popover,
-  PopoverContent,
-  PopoverHandler,
-  Radio,
-  Select,
-  Switch,
-  Textarea
-} from '@material-tailwind/react'
+import { Button, Checkbox, FormControlLabel, IconButton, Menu, MenuItem, Radio, Switch, TextField } from '@mui/material'
 import { Account } from '@/db'
+
+type Visibility = 'public' | 'unlisted' | 'private' | 'direct' | 'local'
+
+const visibilities: Array<Visibility> = ['public', 'local', 'unlisted', 'private', 'direct']
 
 type Props = {
   client: MegalodonInterface
@@ -50,7 +38,7 @@ type Poll = {
 
 export default function Compose(props: Props) {
   const [body, setBody] = useState('')
-  const [visibility, setVisibility] = useState<'public' | 'unlisted' | 'private' | 'direct' | 'local'>('public')
+  const [visibility, setVisibility] = useState<Visibility>('public')
   const [cw, setCW] = useState(false)
   const [spoiler, setSpoiler] = useState('')
   const [attachments, setAttachments] = useState<Array<Entity.Attachment | Entity.AsyncAttachment>>([])
@@ -59,13 +47,12 @@ export default function Compose(props: Props) {
   const [editMedia, setEditMedia] = useState<Entity.Attachment>()
   const [maxCharacters, setMaxCharacters] = useState<number | null>(null)
   const [remaining, setRemaining] = useState<number | null>(null)
-  const [popoverVisibility, setPopoverVisibility] = useState(false)
-  const [popoverEmoji, setPopoverEmoji] = useState(false)
+  const [visibilityAnchor, setVisibilityAnchor] = useState<HTMLElement | null>(null)
+  const [emojiAnchor, setEmojiAnchor] = useState<HTMLElement | null>(null)
 
   const { formatMessage } = useIntl()
   const uploaderRef = useRef(null)
   const showToast = useToast()
-  const textareaRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!props.client) return
@@ -158,22 +145,11 @@ export default function Compose(props: Props) {
     setMaxCharacters(null)
   }
 
-  const handleKeyPress = useCallback(
-    (event: KeyboardEvent) => {
-      if ((event.ctrlKey === true && event.key === 'Enter') || (event.metaKey === true && event.key === 'Enter')) {
-        post()
-      }
-    },
-    [post]
-  )
-
-  useEffect(() => {
-    textareaRef.current?.addEventListener('keydown', handleKeyPress)
-
-    return () => {
-      textareaRef.current?.removeEventListener('keydown', handleKeyPress)
+  const handleKeyPress = (event: KeyboardEvent) => {
+    if ((event.ctrlKey === true && event.key === 'Enter') || (event.metaKey === true && event.key === 'Enter')) {
+      post()
     }
-  }, [handleKeyPress])
+  }
 
   const selectFile = () => {
     if (uploaderRef.current) {
@@ -233,49 +209,40 @@ export default function Compose(props: Props) {
     } else if (emoji.shortcodes) {
       setBody(current => `${current.slice(0, cursor)}${emoji.shortcodes} ${current.slice(cursor)}`)
     }
-    setPopoverEmoji(false)
+    setEmojiAnchor(null)
   }
 
   return (
     <div className="px-4 pb-4">
       <form id="form">
         {cw && (
-          <Input
+          <TextField
             id="spoiler"
-            type="text"
-            color="blue-gray"
-            containerProps={{ className: 'mb-2' }}
+            className="mb-2"
             value={spoiler}
-            className="placeholder:opacity-100"
             onChange={ev => setSpoiler(ev.target.value)}
             placeholder={formatMessage({ id: 'compose.spoiler.placeholder' })}
           />
         )}
         <div className="relative">
-          <Textarea
+          <TextField
             id="body"
-            color="blue-gray"
-            className="resize-none focus:ring-0"
+            multiline
             placeholder={formatMessage({ id: 'compose.placeholder' })}
             rows={3}
             value={body}
             onChange={ev => setBody(ev.target.value)}
-            ref={textareaRef}
+            onKeyDown={handleKeyPress}
           />
-          <Popover open={popoverEmoji} handler={setPopoverEmoji}>
-            <PopoverHandler>
-              <button
-                className="absolute top-1 right-1 text-gray-600 cursor-pointer"
-                type="button"
-                title={formatMessage({ id: 'compose.emoji' })}
-              >
-                <FaFaceLaughBeam />
-              </button>
-            </PopoverHandler>
-            <PopoverContent>
-              <Picker data={data} onEmojiSelect={onEmojiSelect} previewPosition="none" set="native" perLine="7" theme="light" />
-            </PopoverContent>
-          </Popover>
+          <button
+            className="absolute top-1 right-1 text-gray-600 cursor-pointer"
+            type="button"
+            title={formatMessage({ id: 'compose.emoji' })}
+            onClick={e => setEmojiAnchor(e.currentTarget)}
+          >
+            <FaFaceLaughBeam />
+          </button>
+          <EmojiPicker anchorEl={emojiAnchor} onClose={() => setEmojiAnchor(null)} onEmojiSelect={onEmojiSelect} />
         </div>
       </form>
       {poll && <PollForm poll={poll} setPoll={setPoll} />}
@@ -295,7 +262,7 @@ export default function Compose(props: Props) {
 
       {attachments.length > 0 && (
         <div>
-          <Checkbox id="sensitive" label={formatMessage({ id: 'compose.nsfw' })} />
+          <FormControlLabel control={<Checkbox id="sensitive" size="small" />} label={formatMessage({ id: 'compose.nsfw' })} />
         </div>
       )}
 
@@ -303,8 +270,7 @@ export default function Compose(props: Props) {
         <div className="ml-1 flex gap-3">
           <input type="file" id="file" className="hidden" ref={uploaderRef} onChange={fileChanged} />
           <IconButton
-            variant="text"
-            size="sm"
+            size="small"
             onClick={selectFile}
             className="text-gray-400 hover:text-gray-600 text-base"
             title={formatMessage({ id: 'compose.actions.attachment' })}
@@ -312,70 +278,43 @@ export default function Compose(props: Props) {
             <FaPaperclip />
           </IconButton>
           <IconButton
-            variant="text"
-            size="sm"
+            size="small"
             onClick={togglePoll}
             className="text-gray-400 hover:text-gray-600 text-base"
             title={formatMessage({ id: 'compose.actions.poll' })}
           >
             <FaListCheck />
           </IconButton>
-          <Popover open={popoverVisibility} handler={setPopoverVisibility}>
-            <PopoverHandler>{visibilityIcon(visibility, formatMessage({ id: 'compose.actions.visibility' }))}</PopoverHandler>
-            <PopoverContent>
-              <List>
-                <ListItem
-                  onClick={() => {
-                    setVisibility('public')
-                    setPopoverVisibility(false)
-                  }}
-                >
-                  <FormattedMessage id="compose.visibility.public" />
-                </ListItem>
-                <ListItem
-                  onClick={() => {
-                    setVisibility('local')
-                    setPopoverVisibility(false)
-                  }}
-                >
-                  <FormattedMessage id="compose.visibility.local" />
-                </ListItem>
-                <ListItem
-                  onClick={() => {
-                    setVisibility('unlisted')
-                    setPopoverVisibility(false)
-                  }}
-                >
-                  <FormattedMessage id="compose.visibility.unlisted" />
-                </ListItem>
-                <ListItem
-                  onClick={() => {
-                    setVisibility('private')
-                    setPopoverVisibility(false)
-                  }}
-                >
-                  <FormattedMessage id="compose.visibility.private" />
-                </ListItem>
-                <ListItem
-                  onClick={() => {
-                    setVisibility('direct')
-                    setPopoverVisibility(false)
-                  }}
-                >
-                  <FormattedMessage id="compose.visibility.direct" />
-                </ListItem>
-              </List>
-            </PopoverContent>
-          </Popover>
+          <IconButton
+            size="small"
+            onClick={e => setVisibilityAnchor(e.currentTarget)}
+            className="text-gray-400 hover:text-gray-600 text-base"
+            title={formatMessage({ id: 'compose.actions.visibility' })}
+          >
+            {visibilityIcon(visibility)}
+          </IconButton>
+          <Menu open={visibilityAnchor !== null} anchorEl={visibilityAnchor} onClose={() => setVisibilityAnchor(null)}>
+            {visibilities.map(v => (
+              <MenuItem
+                key={v}
+                selected={v === visibility}
+                onClick={() => {
+                  setVisibility(v)
+                  setVisibilityAnchor(null)
+                }}
+              >
+                <FormattedMessage id={`compose.visibility.${v}`} />
+              </MenuItem>
+            ))}
+          </Menu>
 
           {cw ? (
-            <IconButton variant="text" size="sm" className="theme-enabled leading-4 text-base" onClick={() => setCW(false)}>
+            <IconButton size="small" className="theme-enabled leading-4 text-base" onClick={() => setCW(false)}>
               CW
             </IconButton>
           ) : (
             <IconButton
-              variant="text"
-              size="sm"
+              size="small"
               className="text-gray-400 hover:text-gray-600 leading-4 text-base"
               onClick={() => setCW(true)}
               title={formatMessage({ id: 'compose.actions.cw' })}
@@ -386,7 +325,7 @@ export default function Compose(props: Props) {
         </div>
         <div className="mr-1 flex items-center gap-2">
           <span className="text-gray-400">{remaining}</span>
-          <IconButton disabled={loading} onClick={post} variant="text" size="sm" title={formatMessage({ id: 'compose.actions.post' })}>
+          <IconButton disabled={loading} onClick={post} size="small" title={formatMessage({ id: 'compose.actions.post' })}>
             <FaPaperPlane className="text-base text-gray-600" />
           </IconButton>
         </div>
@@ -396,38 +335,18 @@ export default function Compose(props: Props) {
   )
 }
 
-const visibilityIcon = (visibility: 'public' | 'unlisted' | 'private' | 'direct' | 'local', title: string) => {
+const visibilityIcon = (visibility: Visibility) => {
   switch (visibility) {
     case 'public':
-      return (
-        <IconButton variant="text" size="sm" className="text-gray-400 hover:text-gray-600  text-base" title={title}>
-          <FaGlobe />
-        </IconButton>
-      )
+      return <FaGlobe />
     case 'unlisted':
-      return (
-        <IconButton variant="text" size="sm" className="text-gray-400 hover:text-gray-600 text-base" title={title}>
-          <FaLockOpen />
-        </IconButton>
-      )
+      return <FaLockOpen />
     case 'private':
-      return (
-        <IconButton variant="text" size="sm" className="text-gray-400 hover:text-gray-600  text-base" title={title}>
-          <FaLock />
-        </IconButton>
-      )
+      return <FaLock />
     case 'direct':
-      return (
-        <IconButton variant="text" size="sm" className="text-gray-400 hover:text-gray-600 text-base" title={title}>
-          <FaEnvelope />
-        </IconButton>
-      )
+      return <FaEnvelope />
     case 'local':
-      return (
-        <IconButton variant="text" size="sm" className="text-gray-400 hover:text-gray-600 text-base" title={title}>
-          <FaUsers />
-        </IconButton>
-      )
+      return <FaUsers />
   }
 }
 
@@ -480,7 +399,6 @@ const PollForm = (props: PollProps) => {
   }
 
   const changeMultiple = (ev: ChangeEvent<HTMLInputElement>) => {
-    console.log(ev)
     props.setPoll(current =>
       Object.assign({}, current, {
         multiple: ev.target.checked
@@ -501,40 +419,31 @@ const PollForm = (props: PollProps) => {
       {props.poll.options.map((option, index) => (
         <div className="flex items-center gap-3 py-1" key={index}>
           {props.poll.multiple ? (
-            <Checkbox disabled containerProps={{ className: 'p-1' }} />
+            <Checkbox disabled size="small" className="p-1" />
           ) : (
-            <Radio disabled containerProps={{ className: 'p-1' }} />
+            <Radio disabled size="small" className="p-1" />
           )}
-          <Input
-            type="text"
-            color="blue-gray"
-            value={option}
-            onChange={ev => updateOption(index, ev.target.value)}
-            containerProps={{ className: 'h-8' }}
-          />
+          <TextField value={option} onChange={ev => updateOption(index, ev.target.value)} />
           <FaXmark className="text-gray-400 cursor-pointer" onClick={() => removeOption(index)} />
         </div>
       ))}
       <div className="flex gap-3 pt-2">
-        <Button onClick={addOption} size="sm" color="indigo" variant="outlined">
+        <Button onClick={addOption} size="small" variant="outlined" className="whitespace-nowrap">
           <FormattedMessage id="compose.poll.add" />
         </Button>
-        <Select
-          id="expires"
-          color="blue-gray"
-          value={`${props.poll.expires_in}`}
-          onChange={e => changeExpire(parseInt(e))}
-          containerProps={{ className: 'h-8' }}
-        >
+        <TextField select id="expires" value={props.poll.expires_in} onChange={e => changeExpire(Number(e.target.value))}>
           {expiresList.map((expire, index) => (
-            <Option value={`${expire.value}`} key={index}>
+            <MenuItem value={expire.value} key={index}>
               {expire.label}
-            </Option>
+            </MenuItem>
           ))}
-        </Select>
+        </TextField>
       </div>
       <div className="mt-2">
-        <Switch checked={props.poll.multiple} onChange={v => changeMultiple(v)} label={formatMessage({ id: 'compose.poll.multiple' })} />
+        <FormControlLabel
+          control={<Switch checked={props.poll.multiple} onChange={changeMultiple} />}
+          label={formatMessage({ id: 'compose.poll.multiple' })}
+        />
       </div>
     </div>
   )

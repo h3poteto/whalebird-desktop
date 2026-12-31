@@ -1,6 +1,19 @@
 import { localeType } from '@/provider/i18n'
 import { invoke } from '@/utils/invoke'
-import { Button, Dialog, DialogBody, DialogFooter, DialogHeader, Input, Option, Radio, Select, Typography } from '@material-tailwind/react'
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  FormControlLabel,
+  MenuItem,
+  Radio,
+  RadioGroup,
+  TextField,
+  Typography
+} from '@mui/material'
+import { useColorScheme } from '@mui/material/styles'
 import { ChangeEvent, useEffect, useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
 
@@ -106,7 +119,7 @@ export default function Settings(props: Props) {
   const [language, setLanguage] = useState<localeType>('en')
   const [fontSize, setFontSize] = useState<number>(16)
   const [theme, setTheme] = useState<string>('theme-blue')
-  const [isDark, setIsDark] = useState(false)
+  const { mode, setMode } = useColorScheme()
   const [proxy, setProxy] = useState<ProxyValue>('no')
   const [proxyProtocol, setProxyProtocol] = useState<string | null>(null)
   const [proxyHost, setProxyHost] = useState<string | null>(null)
@@ -138,11 +151,9 @@ export default function Settings(props: Props) {
       if (fontFamily) {
         setFontFamily(fontFamily)
       }
-      const dark = localStorage.getItem('color-mode')
-      if (dark === 'dark') {
-        setIsDark(true)
-      } else {
-        setIsDark(false)
+      const theme = localStorage.getItem('theme')
+      if (theme) {
+        setTheme(theme)
       }
       const proxyMode = localStorage.getItem('proxyMode')
       if (proxyMode) {
@@ -195,18 +206,6 @@ export default function Settings(props: Props) {
     props.reloadSettings()
   }
 
-  const modeChanged = (isDark: boolean) => {
-    setIsDark(isDark)
-    if (typeof localStorage !== 'undefined') {
-      if (isDark) {
-        localStorage.setItem('color-mode', 'dark')
-      } else {
-        localStorage.setItem('color-mode', 'light')
-      }
-    }
-    props.reloadSettings()
-  }
-
   const save = () => {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('proxyMode', proxy)
@@ -219,11 +218,11 @@ export default function Settings(props: Props) {
   }
 
   return (
-    <Dialog open={props.opened} handler={props.close} size="sm">
-      <DialogHeader>
+    <Dialog open={props.opened} onClose={props.close} maxWidth="sm" fullWidth>
+      <DialogTitle>
         <FormattedMessage id="settings.title" />
-      </DialogHeader>
-      <DialogBody className="overflow-y-auto max-h-[70vh]">
+      </DialogTitle>
+      <DialogContent>
         <div className="flex flex-col gap-4">
           <div>
             <div className="mb-2">
@@ -232,7 +231,7 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <Input type="number" color="blue-gray" value={fontSize} onChange={fontSizeChanged} />
+              <TextField type="number" value={fontSize} onChange={fontSizeChanged} />
             </div>
             <div className="mb-2">
               <Typography>
@@ -240,13 +239,17 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <Select onChange={fontFamilyChanged} value={fontFamily}>
+              <TextField
+                select
+                onChange={e => fontFamilyChanged(e.target.value)}
+                value={fontFamilies.includes(fontFamily) ? fontFamily : ''}
+              >
                 {fontFamilies.map((font, index) => (
-                  <Option key={index} value={font}>
+                  <MenuItem key={index} value={font}>
                     {font}
-                  </Option>
+                  </MenuItem>
                 ))}
-              </Select>
+              </TextField>
             </div>
           </div>
           <div>
@@ -256,13 +259,13 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <Select id="language" color="blue-gray" onChange={languageChanged} value={language}>
+              <TextField select id="language" onChange={e => languageChanged(e.target.value)} value={language}>
                 {languages.map(lang => (
-                  <Option key={lang.value} value={lang.value}>
+                  <MenuItem key={lang.value} value={lang.value}>
                     {lang.label}
-                  </Option>
+                  </MenuItem>
                 ))}
-              </Select>
+              </TextField>
             </div>
           </div>
           <div>
@@ -272,20 +275,10 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <Radio
-                name="mode"
-                color="blue"
-                label={<FormattedMessage id="settings.dark_mode" />}
-                onClick={() => modeChanged(true)}
-                defaultChecked={isDark}
-              />
-              <Radio
-                name="mode"
-                color="blue"
-                label={<FormattedMessage id="settings.light_mode" />}
-                onClick={() => modeChanged(false)}
-                defaultChecked={!isDark}
-              />
+              <RadioGroup row name="mode" value={mode ?? 'light'} onChange={(_, value) => setMode(value as 'dark' | 'light')}>
+                <FormControlLabel value="dark" control={<Radio />} label={<FormattedMessage id="settings.dark_mode" />} />
+                <FormControlLabel value="light" control={<Radio />} label={<FormattedMessage id="settings.light_mode" />} />
+              </RadioGroup>
             </div>
           </div>
           <div>
@@ -295,13 +288,13 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div>
-              <Select id="theme" color="blue-gray" onChange={themeChanged} value={theme}>
+              <TextField select id="theme" onChange={e => themeChanged(e.target.value)} value={theme}>
                 {themes.map(t => (
-                  <Option key={t.value} value={t.value}>
+                  <MenuItem key={t.value} value={t.value}>
                     {t.label}
-                  </Option>
+                  </MenuItem>
                 ))}
-              </Select>
+              </TextField>
             </div>
           </div>
           <div>
@@ -311,79 +304,54 @@ export default function Settings(props: Props) {
               </Typography>
             </div>
             <div className="flex flex-col gap-2">
-              <Radio
-                name="proxy"
-                color="blue"
-                label={<FormattedMessage id="settings.proxy.no" />}
-                defaultChecked={proxy === 'no'}
-                onClick={() => setProxy('no')}
-              />
-              <Radio
-                name="proxy"
-                color="blue"
-                label={<FormattedMessage id="settings.proxy.os" />}
-                defaultChecked={proxy === 'os'}
-                onClick={() => setProxy('os')}
-              />
-              <Radio
-                name="proxy"
-                color="blue"
-                label={
-                  <div>
-                    <FormattedMessage id="settings.proxy.manual" />
-                    <div className="flex gap-2">
-                      <div className="w-1/5">
-                        <Select
-                          label={formatMessage({ id: 'settings.proxy.protocol' })}
-                          containerProps={{
-                            className: '!min-w-2'
-                          }}
-                          value={proxyProtocol}
-                          onChange={val => setProxyProtocol(val)}
-                        >
-                          <Option value="http">
-                            <FormattedMessage id="settings.proxy.http" />
-                          </Option>
-                          <Option value="socks">
-                            <FormattedMessage id="settings.proxy.socks" />
-                          </Option>
-                        </Select>
-                      </div>
-                      <div className="w-3/5">
-                        <Input
-                          defaultValue={proxyHost}
-                          label={formatMessage({ id: 'settings.proxy.host' })}
-                          onChange={e => setProxyHost(e.target.value)}
-                        />
-                      </div>
-                      <div className="w-1/5">
-                        <Input
-                          defaultValue={proxyPort}
-                          label={formatMessage({ id: 'settings.proxy.port' })}
-                          containerProps={{
-                            className: '!min-w-2'
-                          }}
-                          onChange={e => setProxyPort(e.target.value)}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                }
-                defaultChecked={proxy === 'manual'}
-                onClick={() => setProxy('manual')}
-              />
+              <RadioGroup name="proxy" value={proxy} onChange={(_, value) => setProxy(value as ProxyValue)}>
+                <FormControlLabel value="no" control={<Radio />} label={<FormattedMessage id="settings.proxy.no" />} />
+                <FormControlLabel value="os" control={<Radio />} label={<FormattedMessage id="settings.proxy.os" />} />
+                <FormControlLabel value="manual" control={<Radio />} label={<FormattedMessage id="settings.proxy.manual" />} />
+              </RadioGroup>
+              <div className="flex gap-2">
+                <TextField
+                  select
+                  className="w-1/4"
+                  disabled={proxy !== 'manual'}
+                  label={formatMessage({ id: 'settings.proxy.protocol' })}
+                  value={proxyProtocol ?? ''}
+                  onChange={e => setProxyProtocol(e.target.value)}
+                >
+                  <MenuItem value="http">
+                    <FormattedMessage id="settings.proxy.http" />
+                  </MenuItem>
+                  <MenuItem value="socks">
+                    <FormattedMessage id="settings.proxy.socks" />
+                  </MenuItem>
+                </TextField>
+                <TextField
+                  className="w-1/2"
+                  disabled={proxy !== 'manual'}
+                  label={formatMessage({ id: 'settings.proxy.host' })}
+                  value={proxyHost ?? ''}
+                  onChange={e => setProxyHost(e.target.value)}
+                />
+                <TextField
+                  className="w-1/4"
+                  disabled={proxy !== 'manual'}
+                  label={formatMessage({ id: 'settings.proxy.port' })}
+                  value={proxyPort ?? ''}
+                  onChange={e => setProxyPort(e.target.value)}
+                />
+              </div>
             </div>
           </div>
         </div>
-      </DialogBody>
-      <DialogFooter>
-        <Button variant="text" color="red" onClick={props.close}>
+      </DialogContent>
+      <DialogActions>
+        <Button color="error" onClick={props.close}>
           <FormattedMessage id="settings.cancel" />
         </Button>
-        <Button variant="gradient" color="blue" onClick={save}>
+        <Button variant="contained" onClick={save}>
           <FormattedMessage id="settings.save" />
         </Button>
-      </DialogFooter>
+      </DialogActions>
     </Dialog>
   )
 }
