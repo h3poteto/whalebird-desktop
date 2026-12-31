@@ -174,17 +174,15 @@ video {
   background-color: rgb(241 245 249);
 }
 
-.dark {
-  .timeline-scrollable::-webkit-scrollbar-thumb {
-    background-color: #616161;
-    border-radius: 4px !important;
-    opacity: 0;
-  }
+.dark .timeline-scrollable::-webkit-scrollbar-thumb {
+  background-color: #616161;
+  border-radius: 4px !important;
+  opacity: 0;
+}
 
-  .timeline-scrollable::-webkit-scrollbar-track {
-    border-radius: 4px !important;
-    background-color: #424242;
-  }
+.dark .timeline-scrollable::-webkit-scrollbar-track {
+  border-radius: 4px !important;
+  background-color: #424242;
 }
 
 .timeline-scrollable:hover::-webkit-scrollbar-thumb {
@@ -312,10 +310,8 @@ a {
   color: var(--theme-enabled-hover);
 }
 
-.dark {
-  a {
-    color: #42a5f5;
-  }
+.dark a {
+  color: #42a5f5;
 }
 
 body {
