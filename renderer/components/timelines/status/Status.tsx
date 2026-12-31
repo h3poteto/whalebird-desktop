@@ -12,7 +12,7 @@ import { useRouter } from 'next/router'
 import { MouseEventHandler, useState } from 'react'
 import { findAccount, findLink, ParsedAccount, accountMatch, findTag } from '@/utils/statusParser'
 import { Account } from '@/db'
-import { Avatar, List, ListItemButton, Paper } from '@mui/material'
+import { Avatar, Box, List, ListItemButton, Paper } from '@mui/material'
 import { invoke } from '@/utils/invoke'
 
 type Props = {
@@ -84,12 +84,12 @@ export default function Status(props: Props) {
     props.filters.map(f => f.phrase).filter(keyword => props.status.content.toLowerCase().includes(keyword.toLowerCase())).length > 0
   ) {
     return (
-      <div className="border-b border-gray-200 dark:border-gray-800 text-gray-950 dark:text-gray-300 mr-2 py-2 text-center">
+      <Box sx={{ borderBottom: 1, borderColor: 'content.border', color: 'content.primary', mr: 1, py: 1, textAlign: 'center' }}>
         <FormattedMessage id="timeline.status.filtered" />
-        <span className="theme-text-subtle cursor-pointer pl-4" onClick={() => setIgnoreFilter(true)}>
+        <Box component="span" className="theme-text-subtle" sx={{ cursor: 'pointer', pl: 2 }} onClick={() => setIgnoreFilter(true)}>
           <FormattedMessage id="timeline.status.show_anyway" />
-        </span>
-      </div>
+        </Box>
+      </Box>
     )
   }
 
@@ -98,7 +98,7 @@ export default function Status(props: Props) {
   }
 
   return (
-    <div className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 mr-2 py-1">
+    <Box sx={{ borderBottom: 1, borderColor: 'content.border', mr: 1, py: 0.5, '&:hover': { bgcolor: 'content.hover' } }}>
       {rebloggedHeader(
         props.status,
         formatMessage(
@@ -108,8 +108,8 @@ export default function Status(props: Props) {
           { user: status.account.username }
         )
       )}
-      <div className="flex">
-        <div className="p-2 cursor-pointer" style={{ width: '56px' }}>
+      <Box sx={{ display: 'flex' }}>
+        <Box sx={{ p: 1, cursor: 'pointer', width: 56 }}>
           <Avatar
             src={status.account.avatar}
             onClick={() => openUser(status.account.id)}
@@ -122,56 +122,71 @@ export default function Status(props: Props) {
               { user: status.account.username }
             )}
           />
-        </div>
-        <div className="text-gray-950 dark:text-gray-300 break-all overflow-hidden" style={{ width: 'calc(100% - 56px)' }}>
-          <div className="flex justify-between">
-            <div className="flex cursor-pointer hover:underline" onClick={() => openUser(status.account.id)}>
-              <span
-                className="text-gray-950 font-bold dark:text-gray-300 text-ellipsis break-all overflow-hidden"
+        </Box>
+        <Box sx={{ color: 'content.primary', wordBreak: 'break-all', overflow: 'hidden', width: 'calc(100% - 56px)' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Box
+              sx={{ display: 'flex', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+              onClick={() => openUser(status.account.id)}
+            >
+              <Box
+                component="span"
+                sx={{ color: 'content.primary', fontWeight: 700, textOverflow: 'ellipsis', wordBreak: 'break-all', overflow: 'hidden' }}
                 dangerouslySetInnerHTML={{ __html: emojify(status.account.display_name, status.account.emojis) }}
-              ></span>
-              <span className="text-gray-600 ml-2 dark:text-gray-500 text-ellipsis break-all overflow-hidden">@{status.account.acct}</span>
-            </div>
-            <div className="text-gray-600 dark:text-gray-500 text-right cursor-pointer hover:underline" onClick={openStatus}>
+              ></Box>
+              <Box
+                component="span"
+                sx={{ color: 'content.secondary', ml: 1, textOverflow: 'ellipsis', wordBreak: 'break-all', overflow: 'hidden' }}
+              >
+                @{status.account.acct}
+              </Box>
+            </Box>
+            <Box
+              sx={{ color: 'content.secondary', textAlign: 'right', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+              onClick={openStatus}
+            >
               <time dateTime={status.created_at}>{dayjs(status.created_at).format('YYYY-MM-DD HH:mm:ss')}</time>
-            </div>
-          </div>
-          <div className="status-body cursor-pointer">
-            <Body className="my-2" status={status} spoilered={spoilered} setSpoilered={setSpoilered} onClick={statusClicked} />
-          </div>
+            </Box>
+          </Box>
+          <Box className="status-body" sx={{ cursor: 'pointer' }}>
+            <Body sx={{ my: 1 }} status={status} spoilered={spoilered} setSpoilered={setSpoilered} onClick={statusClicked} />
+          </Box>
           {!spoilered && (
             <>
               {status.poll && <Poll poll={status.poll} onRefresh={onRefresh} client={props.client} />}
               {status.quote && <Quote quote={status.quote} />}
               {status.card && <Card card={status.card} />}
               <Media media={status.media_attachments} sensitive={status.sensitive} openMedia={props.openMedia} />
-              <div className="flex items-center gap-2">
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 {status.emoji_reactions &&
                   status.emoji_reactions.map(e => (
-                    <button key={e.name} className="py-1">
+                    <Box component="button" key={e.name} sx={{ py: 0.5 }}>
                       {e.url ? <img src={e.url} style={{ height: '24px' }} /> : <span>{e.name}</span>}
-                    </button>
+                    </Box>
                   ))}
-              </div>
+              </Box>
             </>
           )}
-          <div className="fixed hidden context-menu z-50" id={`context-${status.id}`}>
-            <Paper className="rounded-md bg-white dark:bg-gray-800">
-              <List className="my-2 p-0">
-                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
+          <Box className="context-menu" sx={{ position: 'fixed', display: 'none', zIndex: 50 }} id={`context-${status.id}`}>
+            <Paper sx={{ borderRadius: 1.5, bgcolor: 'content.menu' }}>
+              <List sx={{ my: 1, p: 0 }}>
+                <ListItemButton sx={{ borderRadius: 0, py: 0.75, px: 1.5, fontSize: '0.875rem', lineHeight: '1.25rem' }} onClick={copyLink}>
                   <FormattedMessage id="timeline.status.context_menu.copy_link" />
                 </ListItemButton>
-                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
+                <ListItemButton
+                  sx={{ borderRadius: 0, py: 0.75, px: 1.5, fontSize: '0.875rem', lineHeight: '1.25rem' }}
+                  onClick={openStatus}
+                >
                   <FormattedMessage id="timeline.status.context_menu.open_detail" />
                 </ListItemButton>
               </List>
             </Paper>
-          </div>
+          </Box>
 
           <Actions status={status} client={props.client} account={props.account} onRefresh={onRefresh} />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   )
 }
 
@@ -186,14 +201,14 @@ const originalStatus = (status: Entity.Status) => {
 const rebloggedHeader = (status: Entity.Status, alt: string) => {
   if (status.reblog && !status.quote) {
     return (
-      <div className="flex text-gray-600 dark:text-gray-500">
-        <div className="grid justify-items-end pr-2" style={{ width: '40px' }}>
+      <Box sx={{ display: 'flex', color: 'content.secondary' }}>
+        <Box sx={{ display: 'grid', justifyItems: 'end', pr: 1, width: 40 }}>
           <Avatar src={status.account.avatar} variant="rounded" alt={alt} sx={{ width: 24, height: 24 }} />
-        </div>
+        </Box>
         <div style={{ width: 'calc(100% - 40px)' }}>
           <FormattedMessage id="timeline.status.boosted" values={{ user: status.account.username }} />
         </div>
-      </div>
+      </Box>
     )
   } else {
     return null

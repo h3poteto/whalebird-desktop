@@ -1,4 +1,4 @@
-import { CircularProgress } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 import { useRouter } from 'next/router'
 
 export default function Account() {
@@ -13,8 +13,8 @@ export default function Account() {
   }
 
   return (
-    <div className="h-screen w-full flex justify-center items-center">
+    <Box sx={{ height: '100vh', width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
       <CircularProgress size={24} />
-    </div>
+    </Box>
   )
 }

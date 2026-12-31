@@ -4,7 +4,9 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Virtuoso } from 'react-virtuoso'
 import Notification from './notification/Notification'
-import { CircularProgress } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
+import { teal } from '@mui/material/colors'
+import { alpha } from '@mui/material/styles'
 import { useRouter } from 'next/router'
 import Detail from '../detail/Detail'
 import { Marker } from '@/entities/marker'
@@ -14,6 +16,8 @@ import { useUnreads } from '@/provider/unreads'
 
 const TIMELINE_STATUSES_COUNT = 30
 const TIMELINE_MAX_STATUSES = 2147483647
+
+const unreadShadow = `inset 4px 0 2px ${alpha(teal[500], 0.8)}`
 
 type Props = {
   account: Account
@@ -189,22 +193,32 @@ export default function Notifications(props: Props) {
   }
 
   return (
-    <div className="flex timeline-wrapper">
-      <section className={`h-full ${timelineClass()}`}>
-        <div className="w-full theme-bg theme-text-primary p-2 flex justify-between">
-          <div className="text-lg font-bold cursor-pointer" onClick={() => backToTop()}>
+    <Box className="timeline-wrapper" sx={{ display: 'flex' }}>
+      <Box component="section" className={timelineClass()} sx={{ height: '100%' }}>
+        <Box className="theme-bg theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'space-between' }}>
+          <Box sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', fontWeight: 700, cursor: 'pointer' }} onClick={() => backToTop()}>
             <FormattedMessage id="timeline.notifications" />
-          </div>
-          <div className="w-64 text-xs text-right">
-            <button className="text-gray-400 text-base py-1" title={formatMessage({ id: 'timeline.mark_as_read' })} onClick={read}>
+          </Box>
+          <Box sx={{ width: 256, fontSize: '0.75rem', lineHeight: '1rem', textAlign: 'right' }}>
+            <Box
+              component="button"
+              sx={{ color: 'grey.400', fontSize: '1rem', py: 0.5 }}
+              title={formatMessage({ id: 'timeline.mark_as_read' })}
+              onClick={read}
+            >
               <FaCheck />
-            </button>
-            <button className="text-gray-400 text-base py-1 px-2" title={formatMessage({ id: 'timeline.reload' })} onClick={reload}>
+            </Box>
+            <Box
+              component="button"
+              sx={{ color: 'grey.400', fontSize: '1rem', py: 0.5, px: 1 }}
+              title={formatMessage({ id: 'timeline.reload' })}
+              onClick={reload}
+            >
               <FaRotateRight />
-            </button>
-          </div>
-        </div>
-        <div className="timeline overflow-y-auto w-full overflow-x-hidden" style={{ height: 'calc(100% - 44px)' }}>
+            </Box>
+          </Box>
+        </Box>
+        <Box className="timeline" sx={{ overflowY: 'auto', width: '100%', overflowX: 'hidden', height: 'calc(100% - 44px)' }}>
           {notifications.length > 0 ? (
             <Virtuoso
               style={{ height: '100%' }}
@@ -217,17 +231,13 @@ export default function Notifications(props: Props) {
               data={notifications}
               endReached={loadMore}
               itemContent={(_, notification) => {
-                let shadow = {}
-                if (marker) {
-                  if (marker.unread_count && pleromaUnreads.includes(notification.id)) {
-                    shadow = { boxShadow: '4px 0 2px var(--tw-shadow-color) inset' }
-                  } else if (parseInt(marker.last_read_id) < parseInt(notification.id)) {
-                    shadow = { boxShadow: '4px 0 2px var(--tw-shadow-color) inset' }
-                  }
-                }
+                const isUnread =
+                  marker &&
+                  ((marker.unread_count && pleromaUnreads.includes(notification.id)) ||
+                    parseInt(marker.last_read_id) < parseInt(notification.id))
 
                 return (
-                  <div className="box-border shadow-teal-500/80" style={shadow}>
+                  <Box sx={{ boxSizing: 'border-box', boxShadow: isUnread ? unreadShadow : 'none' }}>
                     <Notification
                       client={props.client}
                       account={props.account}
@@ -237,18 +247,18 @@ export default function Notifications(props: Props) {
                       openMedia={props.openMedia}
                       filters={filters}
                     />
-                  </div>
+                  </Box>
                 )
               }}
             />
           ) : (
-            <div className="w-full pt-6" style={{ height: '100%' }}>
-              <CircularProgress size={24} className="block m-auto" />
-            </div>
+            <Box sx={{ width: '100%', pt: 3, height: '100%' }}>
+              <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+            </Box>
           )}
-        </div>
-      </section>
+        </Box>
+      </Box>
       <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
-    </div>
+    </Box>
   )
 }

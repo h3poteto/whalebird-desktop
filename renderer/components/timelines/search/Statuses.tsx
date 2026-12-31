@@ -2,7 +2,7 @@ import { Entity, MegalodonInterface } from 'megalodon'
 import { Virtuoso } from 'react-virtuoso'
 import Status from '../status/Status'
 import { Account } from '@/db'
-import { CircularProgress } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 
 type Props = {
   client: MegalodonInterface
@@ -15,7 +15,7 @@ type Props = {
 export default function Statuses(props: Props) {
   return (
     <>
-      <div className="overflow-x-hidden h-full w-full">
+      <Box sx={{ overflowX: 'hidden', height: '100%', width: '100%' }}>
         {props.statuses.length > 0 ? (
           <Virtuoso
             style={{ height: '100%' }}
@@ -36,13 +36,13 @@ export default function Statuses(props: Props) {
         ) : (
           <>
             {props.loading && (
-              <div className="py-4">
-                <CircularProgress size={24} className="block m-auto" />
-              </div>
+              <Box sx={{ py: 2 }}>
+                <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+              </Box>
             )}
           </>
         )}
-      </div>
+      </Box>
     </>
   )
 }

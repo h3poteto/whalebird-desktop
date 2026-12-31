@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { Entity } from 'megalodon'
 import dayjs from 'dayjs'
 import emojify from '@/utils/emojify'
@@ -18,9 +19,20 @@ export default function Quote(props: Props) {
 
   if (quote.state !== 'accepted') {
     return (
-      <div className="border border-solid border-gray-200 dark:border-gray-700 rounded-md p-2 my-1 text-sm text-gray-500 dark:text-gray-400">
+      <Box
+        sx={{
+          border: 1,
+          borderColor: 'content.outline',
+          borderRadius: 1.5,
+          p: 1,
+          my: 0.5,
+          fontSize: '0.875rem',
+          lineHeight: '1.25rem',
+          color: 'content.tertiary'
+        }}
+      >
         <QuoteStateMessage state={quote.state} />
-      </div>
+      </Box>
     )
   }
 
@@ -37,40 +49,57 @@ export default function Quote(props: Props) {
   }
 
   return (
-    <div
-      className="border border-solid border-gray-200 dark:border-gray-700 rounded-md p-2 my-1 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 overflow-hidden"
+    <Box
+      sx={[
+        {
+          border: 1,
+          borderColor: 'content.outline',
+          borderRadius: 1.5,
+          p: 1,
+          my: 0.5,
+          cursor: 'pointer',
+          overflow: 'hidden',
+          '&:hover': { bgcolor: 'grey.50' }
+        },
+        theme => theme.applyStyles('dark', { '&:hover': { bgcolor: 'grey.700' } })
+      ]}
       onClick={openQuotedStatus}
     >
-      <div className="flex items-center gap-1 text-sm">
-        <img src={status.account.avatar} className="rounded" style={{ width: '16px', height: '16px' }} alt={status.account.username} />
-        <span
-          className="font-bold text-gray-950 dark:text-gray-300 text-ellipsis overflow-hidden"
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontSize: '0.875rem', lineHeight: '1.25rem' }}>
+        <Box component="img" src={status.account.avatar} sx={{ borderRadius: 1, width: 16, height: 16 }} alt={status.account.username} />
+        <Box
+          component="span"
+          sx={{ fontWeight: 700, color: 'content.primary', textOverflow: 'ellipsis', overflow: 'hidden' }}
           dangerouslySetInnerHTML={{ __html: emojify(status.account.display_name, status.account.emojis) }}
         />
-        <span className="text-gray-500 dark:text-gray-400">@{status.account.acct}</span>
-        <span className="text-gray-500 dark:text-gray-400 ml-auto text-xs whitespace-nowrap">
+        <Box component="span" sx={{ color: 'content.tertiary' }}>
+          @{status.account.acct}
+        </Box>
+        <Box component="span" sx={{ color: 'content.tertiary', ml: 'auto', fontSize: '0.75rem', lineHeight: '1rem', whiteSpace: 'nowrap' }}>
           <time dateTime={status.created_at}>{dayjs(status.created_at).format('YYYY-MM-DD HH:mm:ss')}</time>
-        </span>
-      </div>
-      <div
-        className="raw-html font-thin text-sm mt-1 text-gray-950 dark:text-gray-300"
-        style={{ wordWrap: 'break-word' }}
+        </Box>
+      </Box>
+      <Box
+        className="raw-html"
+        sx={{ fontWeight: 100, fontSize: '0.875rem', lineHeight: '1.25rem', mt: 0.5, color: 'content.primary', wordWrap: 'break-word' }}
+
         dangerouslySetInnerHTML={{ __html: emojify(status.content, status.emojis) }}
       />
       {status.media_attachments.length > 0 && (
-        <div className="flex gap-1 mt-1">
+        <Box sx={{ display: 'flex', gap: 0.5, mt: 0.5 }}>
           {status.media_attachments.slice(0, 4).map(media => (
-            <div key={media.id} className="rounded overflow-hidden" style={{ height: '48px', width: '48px' }}>
-              <img
+            <Box key={media.id} sx={{ borderRadius: 1, overflow: 'hidden', height: 48, width: 48 }}>
+              <Box
+                component="img"
                 src={media.preview_url || media.url}
                 alt={media.description || ''}
-                className="w-full h-full object-cover"
+                sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
-            </div>
+            </Box>
           ))}
-        </div>
+        </Box>
       )}
-    </div>
+    </Box>
   )
 }
 

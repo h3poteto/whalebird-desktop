@@ -13,10 +13,10 @@ export default function Thirdparty(props: Props) {
       <DialogTitle>
         <FormattedMessage id="thirdparty.title" />
       </DialogTitle>
-      <DialogContent className="h-[42rem] timeline-scrollable">
+      <DialogContent className="timeline-scrollable" sx={{ height: 672 }}>
         <List>
           {Object.keys(licenses).map(key => (
-            <ListItem key={key} className="flex justify-between">
+            <ListItem key={key} sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <div>{key}</div>
               <div>{licenses[key].licenses}</div>
             </ListItem>

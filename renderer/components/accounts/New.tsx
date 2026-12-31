@@ -2,7 +2,7 @@ import generator, { MegalodonInterface, OAuth, detector } from 'megalodon'
 import { FormEvent, useState } from 'react'
 import { db } from '@/db'
 import { FormattedMessage, useIntl } from 'react-intl'
-import { Alert, Button, CircularProgress, Dialog, DialogContent, DialogTitle, IconButton, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, CircularProgress, Dialog, DialogContent, DialogTitle, IconButton, TextField, Typography } from '@mui/material'
 import { invoke } from '@/utils/invoke'
 import { FaClipboard } from 'react-icons/fa6'
 
@@ -129,14 +129,14 @@ export default function New(props: NewProps) {
         </DialogTitle>
         <DialogContent>
           {error && (
-            <Alert severity="error" variant="filled" className="mb-2">
+            <Alert severity="error" variant="filled" sx={{ mb: 1 }}>
               <span>{error}</span>
             </Alert>
           )}
           <div>
             {sns === null ? (
-              <form className="flex max-w-md flex-col gap-2" onSubmit={handleDomainSubmit}>
-                <div className="block">
+              <Box component="form" sx={{ display: 'flex', maxWidth: 448, flexDirection: 'column', gap: 1 }} onSubmit={handleDomainSubmit}>
+                <div>
                   <Typography>
                     <FormattedMessage id="accounts.new.domain" />
                   </Typography>
@@ -145,38 +145,49 @@ export default function New(props: NewProps) {
                 <Button type="submit" variant="contained" loading={loading}>
                   <FormattedMessage id="accounts.new.sign_in" />
                 </Button>
-              </form>
+              </Box>
             ) : (
               <>
                 {appData ? (
-                  <form className="flex max-w-md flex-col gap-2" onSubmit={handleAuthorizeSubmit}>
+                  <Box
+                    component="form"
+                    sx={{ display: 'flex', maxWidth: 448, flexDirection: 'column', gap: 1 }}
+                    onSubmit={handleAuthorizeSubmit}
+                  >
                     <div>
                       <Typography>
                         <FormattedMessage id="accounts.new.authorization_url" />
                       </Typography>
                     </div>
-                    <div className="w-full px-1 flex justify-between">
-                      <span className="whitespace-nowrap overflow-x-auto w-11/12 p-1 bg-gray-200 dark:bg-gray-800 no-scroll">
+                    <Box sx={{ width: '100%', px: 0.5, display: 'flex', justifyContent: 'space-between' }}>
+                      <Box
+                        component="span"
+                        className="no-scroll"
+                        sx={[
+                          { whiteSpace: 'nowrap', overflowX: 'auto', width: '91.666667%', p: 0.5, bgcolor: 'grey.200' },
+                          theme => theme.applyStyles('dark', { bgcolor: 'grey.800' })
+                        ]}
+                      >
                         {appData.url}
-                      </span>
+                      </Box>
                       <IconButton
                         size="small"
                         color="primary"
                         title={formatMessage({ id: 'accounts.new.copy_authorization_url' })}
                         onClick={() => copyText(appData.url)}
                       >
-                        <FaClipboard className="text-xl" />
+                        <FaClipboard size="1.25rem" />
                       </IconButton>
-                    </div>
+                    </Box>
                     {appData.session_token ? (
                       <>
-                        <div className="block text-gray-600">
+                        <Box sx={{ color: 'grey.600' }}>
                           <FormattedMessage id="accounts.new.without_code_authorize" />
-                        </div>
+                        </Box>
                       </>
                     ) : (
                       <>
-                        <div className="block">
+                        <div>
                           <Typography>
                             <FormattedMessage id="accounts.new.authorization_code" />
                           </Typography>
@@ -191,11 +202,11 @@ export default function New(props: NewProps) {
                     <Button type="submit" variant="contained" disabled={loading}>
                       <FormattedMessage id="accounts.new.authorize" />
                     </Button>
-                  </form>
+                  </Box>
                 ) : (
-                  <div className="text-center pt-2">
-                    <CircularProgress size={24} className="block m-auto" />
-                  </div>
+                  <Box sx={{ textAlign: 'center', pt: 1 }}>
+                    <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+                  </Box>
                 )}
               </>
             )}

@@ -1,6 +1,7 @@
 import { localeType } from '@/provider/i18n'
 import { invoke } from '@/utils/invoke'
 import {
+  Box,
   Button,
   Dialog,
   DialogActions,
@@ -223,21 +224,21 @@ export default function Settings(props: Props) {
         <FormattedMessage id="settings.title" />
       </DialogTitle>
       <DialogContent>
-        <div className="flex flex-col gap-4">
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.font_size" />
               </Typography>
-            </div>
+            </Box>
             <div>
               <TextField type="number" value={fontSize} onChange={fontSizeChanged} />
             </div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.font_family" />
               </Typography>
-            </div>
+            </Box>
             <div>
               <TextField
                 select
@@ -253,11 +254,11 @@ export default function Settings(props: Props) {
             </div>
           </div>
           <div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.language" />
               </Typography>
-            </div>
+            </Box>
             <div>
               <TextField select id="language" onChange={e => languageChanged(e.target.value)} value={language}>
                 {languages.map(lang => (
@@ -269,11 +270,11 @@ export default function Settings(props: Props) {
             </div>
           </div>
           <div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.mode" />
               </Typography>
-            </div>
+            </Box>
             <div>
               <RadioGroup row name="mode" value={mode ?? 'light'} onChange={(_, value) => setMode(value as 'dark' | 'light')}>
                 <FormControlLabel value="dark" control={<Radio />} label={<FormattedMessage id="settings.dark_mode" />} />
@@ -282,11 +283,11 @@ export default function Settings(props: Props) {
             </div>
           </div>
           <div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.theme" />
               </Typography>
-            </div>
+            </Box>
             <div>
               <TextField select id="theme" onChange={e => themeChanged(e.target.value)} value={theme}>
                 {themes.map(t => (
@@ -298,21 +299,21 @@ export default function Settings(props: Props) {
             </div>
           </div>
           <div>
-            <div className="mb-2">
+            <Box sx={{ mb: 1 }}>
               <Typography>
                 <FormattedMessage id="settings.proxy.title" />
               </Typography>
-            </div>
-            <div className="flex flex-col gap-2">
+            </Box>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               <RadioGroup name="proxy" value={proxy} onChange={(_, value) => setProxy(value as ProxyValue)}>
                 <FormControlLabel value="no" control={<Radio />} label={<FormattedMessage id="settings.proxy.no" />} />
                 <FormControlLabel value="os" control={<Radio />} label={<FormattedMessage id="settings.proxy.os" />} />
                 <FormControlLabel value="manual" control={<Radio />} label={<FormattedMessage id="settings.proxy.manual" />} />
               </RadioGroup>
-              <div className="flex gap-2">
+              <Box sx={{ display: 'flex', gap: 1 }}>
                 <TextField
                   select
-                  className="w-1/4"
+                  sx={{ width: '25%' }}
                   disabled={proxy !== 'manual'}
                   label={formatMessage({ id: 'settings.proxy.protocol' })}
                   value={proxyProtocol ?? ''}
@@ -326,23 +327,23 @@ export default function Settings(props: Props) {
                   </MenuItem>
                 </TextField>
                 <TextField
-                  className="w-1/2"
+                  sx={{ width: '50%' }}
                   disabled={proxy !== 'manual'}
                   label={formatMessage({ id: 'settings.proxy.host' })}
                   value={proxyHost ?? ''}
                   onChange={e => setProxyHost(e.target.value)}
                 />
                 <TextField
-                  className="w-1/4"
+                  sx={{ width: '25%' }}
                   disabled={proxy !== 'manual'}
                   label={formatMessage({ id: 'settings.proxy.port' })}
                   value={proxyPort ?? ''}
                   onChange={e => setProxyPort(e.target.value)}
                 />
-              </div>
-            </div>
+              </Box>
+            </Box>
           </div>
-        </div>
+        </Box>
       </DialogContent>
       <DialogActions>
         <Button color="error" onClick={props.close}>

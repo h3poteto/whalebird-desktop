@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { Account } from '@/db'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useEffect, useState } from 'react'
@@ -25,7 +26,7 @@ export default function Tag(props: Props) {
   }, [props.client, props.tag])
 
   return (
-    <div className="overflow-x-hidden" style={{ height: 'calc(100% - 50px)' }}>
+    <Box sx={{ overflowX: 'hidden', height: 'calc(100% - 50px)' }}>
       <Virtuoso
         style={{ height: '100%' }}
         data={statuses}
@@ -42,6 +43,6 @@ export default function Tag(props: Props) {
           />
         )}
       />
-    </div>
+    </Box>
   )
 }

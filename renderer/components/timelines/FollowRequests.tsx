@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
@@ -45,14 +46,14 @@ export default function FollowRequests(props: Props) {
 
   return (
     <>
-      <div className="flex timeline-wrapper">
-        <section className={`h-full ${timelineClass()}`}>
-          <div className="w-full theme-bg theme-text-primary p-2 flex justify-between">
-            <div className="text-lg font-bold cursor-pointer">
+      <Box className="timeline-wrapper" sx={{ display: 'flex' }}>
+        <Box component="section" className={timelineClass()} sx={{ height: '100%' }}>
+          <Box className="theme-bg theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'space-between' }}>
+            <Box sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', fontWeight: 700, cursor: 'pointer' }}>
               <FormattedMessage id="timeline.follow_requests" />
-            </div>
-          </div>
-          <div className="timeline overflow-y-auto w-full overflow-x-hidden" style={{ height: 'calc(100% - 44px)' }}>
+            </Box>
+          </Box>
+          <Box className="timeline" sx={{ overflowY: 'auto', width: '100%', overflowX: 'hidden', height: 'calc(100% - 44px)' }}>
             {requests.map(r => (
               <User
                 key={r.id}
@@ -64,10 +65,10 @@ export default function FollowRequests(props: Props) {
                 }}
               />
             ))}
-          </div>
-        </section>
+          </Box>
+        </Box>
         <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
-      </div>
+      </Box>
     </>
   )
 }

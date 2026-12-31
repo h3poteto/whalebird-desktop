@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogContent } from '@mui/material'
+import { Box, Button, Dialog, DialogContent } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useState, useEffect, useCallback } from 'react'
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6'
@@ -59,24 +59,25 @@ export default function Media(props: Props) {
   return (
     <Dialog open={props.open} onClose={props.close} maxWidth="lg" fullWidth>
       <DialogContent>
-        <div className="flex">
+        <Box sx={{ display: 'flex' }}>
           <Button variant="text" color="secondary" onClick={previous} disabled={index < 1}>
-            <FaChevronLeft className="text-lg" />
+            <FaChevronLeft size="1.125rem" />
           </Button>
           {props.media[index] && (
-            <img
+            <Box
+              component="img"
               src={props.media[index].url}
               alt={props.media[index].description}
               title={props.media[index].description}
-              className="object-contain max-h-[80vh] m-auto cursor-pointer"
-              style={{ maxWidth: '85%' }}
+              sx={{ objectFit: 'contain', maxHeight: '80vh', m: 'auto', cursor: 'pointer', maxWidth: '85%' }}
+
               onClick={() => imageOpen(props.media[index].url)}
             />
           )}
           <Button variant="text" color="secondary" onClick={next} disabled={index >= props.media.length - 1}>
-            <FaChevronRight className="text-lg" />
+            <FaChevronRight size="1.125rem" />
           </Button>
-        </div>
+        </Box>
       </DialogContent>
     </Dialog>
   )

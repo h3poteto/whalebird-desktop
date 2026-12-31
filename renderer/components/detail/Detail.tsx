@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { useRouter } from 'next/router'
 import { HTMLAttributes, useEffect, useState } from 'react'
 import { FaChevronLeft, FaUserPlus, FaUserXmark, FaX } from 'react-icons/fa6'
@@ -77,42 +78,47 @@ export default function Detail(props: Props) {
   return (
     <>
       {target && (
-        <div className={`${props.className}`} style={props.style}>
-          <div className="theme-bg-secondary text-gray-200 flex justify-between p-2 items-center" style={{ height: '44px' }}>
-            <div className="flex gap-4 items-center">
-              <button className="text-lg" title={formatMessage({ id: 'detail.back' })}>
+        <div className={props.className} style={props.style}>
+          <Box
+            className="theme-bg-secondary"
+            sx={{ color: 'grey.200', display: 'flex', justifyContent: 'space-between', p: 1, alignItems: 'center', height: 44 }}
+          >
+            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+              <Box component="button" sx={{ fontSize: '1.125rem', lineHeight: '1.75rem' }} title={formatMessage({ id: 'detail.back' })}>
                 <FaChevronLeft onClick={back} />
-              </button>
+              </Box>
               {target === 'tag' && `#${router.query.tag}`}
-            </div>
-            <div className="flex items-center">
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
               {target === 'tag' && (
                 <>
                   {tagFollowing ? (
-                    <button
-                      className="text-lg mr-4"
+                    <Box
+                      component="button"
+                      sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', mr: 2 }}
                       title={formatMessage({ id: 'detail.unfollow_tag' })}
                       onClick={() => unfollowTag(router.query.tag as string)}
                     >
                       <FaUserXmark />
-                    </button>
+                    </Box>
                   ) : (
-                    <button
-                      className="text-lg mr-4"
+                    <Box
+                      component="button"
+                      sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', mr: 2 }}
                       title={formatMessage({ id: 'detail.follow_tag' })}
                       onClick={() => followTag(router.query.tag as string)}
                     >
                       <FaUserPlus />
-                    </button>
+                    </Box>
                   )}
                 </>
               )}
 
-              <button className="text-lg" title={formatMessage({ id: 'detail.close' })}>
+              <Box component="button" sx={{ fontSize: '1.125rem', lineHeight: '1.75rem' }} title={formatMessage({ id: 'detail.close' })}>
                 <FaX onClick={close} />
-              </button>
-            </div>
-          </div>
+              </Box>
+            </Box>
+          </Box>
           {target === 'status' && (
             <Thread
               client={props.client}

@@ -17,12 +17,15 @@ import { Entity, MegalodonInterface } from 'megalodon'
 import { useToast } from '@/provider/toast'
 import EmojiPicker from '@/components/EmojiPicker'
 import EditMedia from './EditMedia'
-import { Button, Checkbox, FormControlLabel, IconButton, Menu, MenuItem, Radio, Switch, TextField } from '@mui/material'
+import { Box, Button, Checkbox, FormControlLabel, IconButton, Menu, MenuItem, Radio, Switch, TextField } from '@mui/material'
+import { grey } from '@mui/material/colors'
 import { Account } from '@/db'
 
 type Visibility = 'public' | 'unlisted' | 'private' | 'direct' | 'local'
 
 const visibilities: Array<Visibility> = ['public', 'local', 'unlisted', 'private', 'direct']
+
+const actionButtonStyle = { color: 'grey.400', fontSize: '1rem', '&:hover': { color: 'grey.600' } }
 
 type Props = {
   client: MegalodonInterface
@@ -213,18 +216,18 @@ export default function Compose(props: Props) {
   }
 
   return (
-    <div className="px-4 pb-4">
+    <Box sx={{ px: 2, pb: 2 }}>
       <form id="form">
         {cw && (
           <TextField
             id="spoiler"
-            className="mb-2"
+            sx={{ mb: 1 }}
             value={spoiler}
             onChange={ev => setSpoiler(ev.target.value)}
             placeholder={formatMessage({ id: 'compose.spoiler.placeholder' })}
           />
         )}
-        <div className="relative">
+        <Box sx={{ position: 'relative' }}>
           <TextField
             id="body"
             multiline
@@ -234,31 +237,36 @@ export default function Compose(props: Props) {
             onChange={ev => setBody(ev.target.value)}
             onKeyDown={handleKeyPress}
           />
-          <button
-            className="absolute top-1 right-1 text-gray-600 cursor-pointer"
+          <Box
+            component="button"
+            sx={{ position: 'absolute', top: 4, right: 4, color: 'grey.600', cursor: 'pointer' }}
             type="button"
             title={formatMessage({ id: 'compose.emoji' })}
             onClick={e => setEmojiAnchor(e.currentTarget)}
           >
             <FaFaceLaughBeam />
-          </button>
+          </Box>
           <EmojiPicker anchorEl={emojiAnchor} onClose={() => setEmojiAnchor(null)} onEmojiSelect={onEmojiSelect} />
-        </div>
+        </Box>
       </form>
       {poll && <PollForm poll={poll} setPoll={setPoll} />}
-      <div className="attachments flex gap-2">
+      <Box className="attachments" sx={{ display: 'flex', gap: 1 }}>
         {attachments.map((f, index) => (
-          <div className="py-2 relative" key={index}>
-            <button className="absolute bg-gray-600 rounded" onClick={() => removeFile(index)}>
-              <FaXmark className="text-gray-200" />
-            </button>
-            <button className="absolute right-0 bg-gray-600 rounded" onClick={() => openDescription(index)}>
-              <FaPencil className="text-gray-200" />
-            </button>
-            <img src={f.preview_url} style={{ width: '80px', height: '80px' }} className="rounded-md" />
-          </div>
+          <Box sx={{ py: 1, position: 'relative' }} key={index}>
+            <Box component="button" sx={{ position: 'absolute', bgcolor: 'grey.600', borderRadius: 1 }} onClick={() => removeFile(index)}>
+              <FaXmark color={grey[200]} />
+            </Box>
+            <Box
+              component="button"
+              sx={{ position: 'absolute', right: 0, bgcolor: 'grey.600', borderRadius: 1 }}
+              onClick={() => openDescription(index)}
+            >
+              <FaPencil color={grey[200]} />
+            </Box>
+            <Box component="img" src={f.preview_url} sx={{ borderRadius: 1.5, width: 80, height: 80 }} />
+          </Box>
         ))}
-      </div>
+      </Box>
 
       {attachments.length > 0 && (
         <div>
@@ -266,29 +274,19 @@ export default function Compose(props: Props) {
         </div>
       )}
 
-      <div className="w-full flex justify-between mt-1 items-center h-5">
-        <div className="ml-1 flex gap-3">
-          <input type="file" id="file" className="hidden" ref={uploaderRef} onChange={fileChanged} />
-          <IconButton
-            size="small"
-            onClick={selectFile}
-            className="text-gray-400 hover:text-gray-600 text-base"
-            title={formatMessage({ id: 'compose.actions.attachment' })}
-          >
+      <Box sx={{ width: '100%', display: 'flex', justifyContent: 'space-between', mt: 0.5, alignItems: 'center', height: 20 }}>
+        <Box sx={{ ml: 0.5, display: 'flex', gap: 1.5 }}>
+          <Box component="input" type="file" id="file" sx={{ display: 'none' }} ref={uploaderRef} onChange={fileChanged} />
+          <IconButton size="small" onClick={selectFile} sx={actionButtonStyle} title={formatMessage({ id: 'compose.actions.attachment' })}>
             <FaPaperclip />
           </IconButton>
-          <IconButton
-            size="small"
-            onClick={togglePoll}
-            className="text-gray-400 hover:text-gray-600 text-base"
-            title={formatMessage({ id: 'compose.actions.poll' })}
-          >
+          <IconButton size="small" onClick={togglePoll} sx={actionButtonStyle} title={formatMessage({ id: 'compose.actions.poll' })}>
             <FaListCheck />
           </IconButton>
           <IconButton
             size="small"
             onClick={e => setVisibilityAnchor(e.currentTarget)}
-            className="text-gray-400 hover:text-gray-600 text-base"
+            sx={actionButtonStyle}
             title={formatMessage({ id: 'compose.actions.visibility' })}
           >
             {visibilityIcon(visibility)}
@@ -309,29 +307,31 @@ export default function Compose(props: Props) {
           </Menu>
 
           {cw ? (
-            <IconButton size="small" className="theme-enabled leading-4 text-base" onClick={() => setCW(false)}>
+            <IconButton size="small" className="theme-enabled" sx={{ lineHeight: '1rem', fontSize: '1rem' }} onClick={() => setCW(false)}>
               CW
             </IconButton>
           ) : (
             <IconButton
               size="small"
-              className="text-gray-400 hover:text-gray-600 leading-4 text-base"
+              sx={{ ...actionButtonStyle, lineHeight: '1rem' }}
               onClick={() => setCW(true)}
               title={formatMessage({ id: 'compose.actions.cw' })}
             >
               CW
             </IconButton>
           )}
-        </div>
-        <div className="mr-1 flex items-center gap-2">
-          <span className="text-gray-400">{remaining}</span>
+        </Box>
+        <Box sx={{ mr: 0.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box component="span" sx={{ color: 'grey.400' }}>
+            {remaining}
+          </Box>
           <IconButton disabled={loading} onClick={post} size="small" title={formatMessage({ id: 'compose.actions.post' })}>
-            <FaPaperPlane className="text-base text-gray-600" />
+            <FaPaperPlane size="1rem" color={grey[600]} />
           </IconButton>
-        </div>
-      </div>
+        </Box>
+      </Box>
       <EditMedia media={editMedia} close={closeDescription} client={props.client} />
-    </div>
+    </Box>
   )
 }
 
@@ -415,20 +415,16 @@ const PollForm = (props: PollProps) => {
   }
 
   return (
-    <div className="pt-1">
+    <Box sx={{ pt: 0.5 }}>
       {props.poll.options.map((option, index) => (
-        <div className="flex items-center gap-3 py-1" key={index}>
-          {props.poll.multiple ? (
-            <Checkbox disabled size="small" className="p-1" />
-          ) : (
-            <Radio disabled size="small" className="p-1" />
-          )}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 0.5 }} key={index}>
+          {props.poll.multiple ? <Checkbox disabled size="small" sx={{ p: 0.5 }} /> : <Radio disabled size="small" sx={{ p: 0.5 }} />}
           <TextField value={option} onChange={ev => updateOption(index, ev.target.value)} />
-          <FaXmark className="text-gray-400 cursor-pointer" onClick={() => removeOption(index)} />
-        </div>
+          <FaXmark color={grey[400]} style={{ cursor: 'pointer' }} onClick={() => removeOption(index)} />
+        </Box>
       ))}
-      <div className="flex gap-3 pt-2">
-        <Button onClick={addOption} size="small" variant="outlined" className="whitespace-nowrap">
+      <Box sx={{ display: 'flex', gap: 1.5, pt: 1 }}>
+        <Button onClick={addOption} size="small" variant="outlined" sx={{ whiteSpace: 'nowrap' }}>
           <FormattedMessage id="compose.poll.add" />
         </Button>
         <TextField select id="expires" value={props.poll.expires_in} onChange={e => changeExpire(Number(e.target.value))}>
@@ -438,13 +434,13 @@ const PollForm = (props: PollProps) => {
             </MenuItem>
           ))}
         </TextField>
-      </div>
-      <div className="mt-2">
+      </Box>
+      <Box sx={{ mt: 1 }}>
         <FormControlLabel
           control={<Switch checked={props.poll.multiple} onChange={changeMultiple} />}
           label={formatMessage({ id: 'compose.poll.multiple' })}
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }

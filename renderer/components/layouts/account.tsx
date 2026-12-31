@@ -7,7 +7,8 @@ import { useRouter } from 'next/router'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Context } from '@/provider/i18n'
 import { useHotkeys } from 'react-hotkeys-hook'
-import { Avatar, Badge, IconButton, ListItemIcon, Menu, MenuItem } from '@mui/material'
+import { Avatar, Badge, Box, IconButton, ListItemIcon, Menu, MenuItem } from '@mui/material'
+import { grey } from '@mui/material/colors'
 import Thirdparty from '../Thirdparty'
 import { useUnreads } from '@/provider/unreads'
 import { useAccounts } from '@/provider/accounts'
@@ -104,13 +105,7 @@ export default function Layout({ children }: LayoutProps) {
     }
   }
 
-  const selectedClassName = (id: number) => {
-    if (id === parseInt(router.query.id as string)) {
-      return 'theme-bg cursor-pointer text-center'
-    } else {
-      return 'cursor-pointer text-center'
-    }
-  }
+  const isSelected = (id: number) => id === parseInt(router.query.id as string)
 
   const loadSettings = () => {
     if (typeof localStorage !== 'undefined') {
@@ -144,24 +139,43 @@ export default function Layout({ children }: LayoutProps) {
   }
 
   return (
-    <div className={`app flex flex-col min-h-screen ${theme}`} style={style}>
-      <main className="flex w-full box-border my-0 mx-auto min-h-screen bg-white dark:bg-gray-900">
-        <aside className="w-16 theme-account-bg flex flex-col justify-between">
+    <Box className={`app ${theme}`} sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }} style={style}>
+      <Box
+        component="main"
+        sx={{
+          display: 'flex',
+          width: '100%',
+          boxSizing: 'border-box',
+          my: 0,
+          mx: 'auto',
+          minHeight: '100vh',
+          bgcolor: 'background.default'
+        }}
+      >
+        <Box
+          component="aside"
+          className="theme-account-bg"
+          sx={{ width: 64, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+        >
           <div>
             {accounts.map(account => (
-              <div key={account.id} className={selectedClassName(account.id)}>
-                <Badge className="mt-1" color="success" variant="dot" overlap="circular" invisible={!(unreads[account.id.toString()] > 0)}>
+              <Box
+                key={account.id}
+                className={isSelected(account.id) ? 'theme-bg' : undefined}
+                sx={{ cursor: 'pointer', textAlign: 'center' }}
+              >
+                <Badge sx={{ mt: 0.5 }} color="success" variant="dot" overlap="circular" invisible={!(unreads[account.id.toString()] > 0)}>
                   <Avatar
                     alt={account.domain}
                     src={account.avatar}
                     title={`${account.username}@${account.domain}`}
                     aria-label={`${account.username}@${account.domain}`}
-                    className="m-1"
+                    sx={{ m: 0.5 }}
                     onClick={() => openAccount(account.id)}
                     onContextMenu={e => openContextMenu(account, e)}
                   />
                 </Badge>
-              </div>
+              </Box>
             ))}
             <Menu open={accountMenu !== null} anchorEl={accountMenu?.anchor} onClose={() => setAccountMenu(null)}>
               <MenuItem onClick={() => deleteAccount(accountMenu.account)}>
@@ -171,26 +185,26 @@ export default function Layout({ children }: LayoutProps) {
                 <FormattedMessage id="accounts.remove" />
               </MenuItem>
             </Menu>
-            <div className="flex flex-col items-center">
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <IconButton
                 size="large"
                 onClick={() => setOpenNewModal(true)}
                 title={formatMessage({ id: 'accounts.new.title' })}
                 aria-label={formatMessage({ id: 'accounts.new.title' })}
               >
-                <FaPlus className="text-gray-400 text-xl" />
+                <FaPlus size="1.25rem" color={grey[400]} />
               </IconButton>
-            </div>
+            </Box>
             <NewAccount opened={openNewModal} close={closeNewModal} />
           </div>
-          <div className="settings text-gray-400 flex flex-col items-center mb-2">
+          <Box className="settings" sx={{ color: 'grey.400', display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 1 }}>
             <IconButton
               size="large"
               title={formatMessage({ id: 'settings.title' })}
               aria-label={formatMessage({ id: 'settings.title' })}
               onClick={e => setSettingsAnchor(e.currentTarget)}
             >
-              <FaGear className="text-gray-400 text-xl" />
+              <FaGear size="1.25rem" color={grey[400]} />
             </IconButton>
             <Menu open={settingsAnchor !== null} anchorEl={settingsAnchor} onClose={() => setSettingsAnchor(null)}>
               <MenuItem
@@ -216,12 +230,12 @@ export default function Layout({ children }: LayoutProps) {
                 <FormattedMessage id="thirdparty.title" />
               </MenuItem>
             </Menu>
-          </div>
-        </aside>
+          </Box>
+        </Box>
         {children}
         <Settings opened={openSettings} close={() => setOpenSettings(false)} reloadSettings={loadSettings} />
         <Thirdparty opened={openThirdparty} close={() => setOpenThirdparty(false)} />
-      </main>
-    </div>
+      </Box>
+    </Box>
   )
 }

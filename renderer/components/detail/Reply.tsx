@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { MegalodonInterface, Entity } from 'megalodon'
 import { useEffect, useRef, useState } from 'react'
 import { Virtuoso } from 'react-virtuoso'
@@ -46,7 +47,7 @@ export default function Reply(props: Props) {
   }, [props.status_id])
 
   return (
-    <div className="overflow-x-hidden" style={{ height: 'calc(100% - 50px)' }}>
+    <Box sx={{ overflowX: 'hidden', height: 'calc(100% - 50px)' }}>
       <Virtuoso
         style={{ height: `calc(100% - ${composeHeight}px)` }}
         className="timeline-scrollable"
@@ -66,6 +67,6 @@ export default function Reply(props: Props) {
       <div ref={composeRef}>
         <Compose client={props.client} in_reply_to={status} account={props.account} />
       </div>
-    </div>
+    </Box>
   )
 }

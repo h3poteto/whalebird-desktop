@@ -8,7 +8,7 @@ import Followings from './profile/Followings'
 import Followers from './profile/Followers'
 import { findLink } from '@/utils/statusParser'
 import { Account } from '@/db'
-import { Avatar, Button, IconButton, Menu, MenuItem, Tab, Tabs } from '@mui/material'
+import { Avatar, Box, Button, IconButton, Menu, MenuItem, Tab, Tabs } from '@mui/material'
 import { domainFromAcct } from '@/utils/domain'
 import { invoke } from '@/utils/invoke'
 
@@ -110,25 +110,26 @@ export default function Profile(props: Props) {
   }
 
   return (
-    <div style={{ height: 'calc(100% - 50px)' }} className="overflow-y-auto timeline-scrollable">
+    <Box className="timeline-scrollable" sx={{ overflowY: 'auto', height: 'calc(100% - 50px)' }}>
       {user && relationship && (
         <>
-          <div className="header-image w-full bg-gray-100">
-            <img
+          <Box className="header-image" sx={{ width: '100%', bgcolor: 'grey.100' }}>
+            <Box
+              component="img"
               src={user.header}
-              className="w-full object-cover h-40"
+              sx={{ width: '100%', objectFit: 'cover', height: 160 }}
               alt={formatMessage({ id: 'profile.header' }, { user: user.username })}
             />
-          </div>
-          <div className="p-5">
-            <div className="flex items-end justify-between" style={{ marginTop: '-50px' }}>
+          </Box>
+          <Box sx={{ p: 2.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', mt: '-50px' }}>
               <Avatar
                 src={user.avatar}
                 variant="rounded"
                 sx={{ width: 74, height: 74 }}
                 alt={formatMessage({ id: 'profile.avatar' }, { user: user.username })}
               />
-              <div className="flex gap-2">
+              <Box sx={{ display: 'flex', gap: 1 }}>
                 {relationship.following ? (
                   <Button variant="contained" color="error" onClick={() => unfollow(user.id)}>
                     <FormattedMessage id="profile.unfollow" />
@@ -212,49 +213,67 @@ export default function Profile(props: Props) {
                     </MenuItem>
                   )}
                 </Menu>
-              </div>
-            </div>
-            <div className="pt-4">
-              <div
-                className="font-bold text-gray-950 dark:text-gray-300"
+              </Box>
+            </Box>
+            <Box sx={{ pt: 2 }}>
+              <Box
+                sx={{ fontWeight: 700, color: 'content.primary' }}
                 dangerouslySetInnerHTML={{ __html: emojify(user.display_name, user.emojis) }}
               />
-              <div className="text-gray-600 dark:text-gray-500">@{user.acct}</div>
-              <div className="mt-4 raw-html profile" onClick={profileClicked}>
-                <span
+              <Box sx={{ color: 'content.secondary' }}>@{user.acct}</Box>
+              <Box className="raw-html profile" sx={{ mt: 2 }} onClick={profileClicked}>
+                <Box
+                  component="span"
                   dangerouslySetInnerHTML={{ __html: emojify(user.note, user.emojis) }}
-                  className="overflow-hidden break-all text-gray-800 dark:text-gray-400"
+                  sx={[
+                    { overflow: 'hidden', wordBreak: 'break-all', color: 'grey.800' },
+                    theme => theme.applyStyles('dark', { color: 'grey.400' })
+                  ]}
                 />
-              </div>
-              <div className="bg-gray-100 dark:bg-gray-800 overflow-hidden break-all raw-html mt-2 profile" onClick={profileClicked}>
+              </Box>
+              <Box
+                className="raw-html profile"
+                sx={{ bgcolor: 'content.hover', overflow: 'hidden', wordBreak: 'break-all', mt: 1 }}
+                onClick={profileClicked}
+              >
                 {user.fields.map((data, index) => (
-                  <dl key={index} className="px-4 py-2 border-gray-200 dark:border-gray-600 border-b">
-                    <dt className="text-gray-500 dark:text-gray-500">{data.name}</dt>
-                    <dd
-                      className="text-gray-700 dark:text-gray-400"
+                  <Box
+                    component="dl"
+                    key={index}
+                    sx={[
+                      { borderBottom: 1, px: 2, py: 1, borderColor: 'grey.200' },
+                      theme => theme.applyStyles('dark', { borderColor: 'grey.600' })
+                    ]}
+                  >
+                    <Box component="dt" sx={{ color: 'grey.500' }}>
+                      {data.name}
+                    </Box>
+                    <Box
+                      component="dd"
+                      sx={[{ color: 'grey.700' }, theme => theme.applyStyles('dark', { color: 'grey.400' })]}
                       dangerouslySetInnerHTML={{ __html: emojify(data.value, user.emojis) }}
                     />
-                  </dl>
+                  </Box>
                 ))}
-              </div>
-            </div>
-          </div>
+              </Box>
+            </Box>
+          </Box>
           <div>
             <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth">
               <Tab value="timeline" label={<FormattedMessage id="profile.timeline" />} />
               <Tab value="followings" label={<FormattedMessage id="profile.followings" />} />
               <Tab value="followers" label={<FormattedMessage id="profile.followers" />} />
             </Tabs>
-            <div className="p-4">
+            <Box sx={{ p: 2 }}>
               {activeTab === 'timeline' && (
                 <Timeline client={props.client} account={props.account} user_id={props.user_id} openMedia={props.openMedia} />
               )}
               {activeTab === 'followings' && <Followings client={props.client} user_id={props.user_id} />}
               {activeTab === 'followers' && <Followers client={props.client} user_id={props.user_id} />}
-            </div>
+            </Box>
           </div>
         </>
       )}
-    </div>
+    </Box>
   )
 }

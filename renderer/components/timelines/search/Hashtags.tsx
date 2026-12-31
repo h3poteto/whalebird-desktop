@@ -1,4 +1,4 @@
-import { CircularProgress } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useRouter } from 'next/router'
 import { FaHashtag } from 'react-icons/fa6'
@@ -17,7 +17,7 @@ export default function Hashtags(props: Props) {
 
   return (
     <>
-      <div className="overflow-x-hidden h-full w-full">
+      <Box sx={{ overflowX: 'hidden', height: '100%', width: '100%' }}>
         {props.hashtags.length > 0 ? (
           <>
             {props.hashtags.map(hashtag => (
@@ -27,13 +27,13 @@ export default function Hashtags(props: Props) {
         ) : (
           <>
             {props.loading && (
-              <div className="py-4">
-                <CircularProgress size={24} className="block m-auto" />
-              </div>
+              <Box sx={{ py: 2 }}>
+                <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+              </Box>
             )}
           </>
         )}
-      </div>
+      </Box>
     </>
   )
 }
@@ -45,16 +45,16 @@ type HashtagProps = {
 
 function Hashtag(props: HashtagProps) {
   return (
-    <div className="border-b border-gray-200 dark:border-gray-700 mr-2 py-1">
-      <div className="flex">
-        <div
-          className="p2 cursor-pointer text-gray-800 dark:text-gray-200 flex items-center gap-1"
+    <Box sx={{ borderBottom: 1, borderColor: 'content.outline', mr: 1, py: 0.5 }}>
+      <Box sx={{ display: 'flex' }}>
+        <Box
+          sx={{ cursor: 'pointer', color: 'content.emphasis', display: 'flex', alignItems: 'center', gap: 0.5 }}
           onClick={() => props.openTag(props.hashtag.name)}
         >
           <FaHashtag />
           {props.hashtag.name}
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   )
 }

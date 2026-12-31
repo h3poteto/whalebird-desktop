@@ -1,14 +1,15 @@
-import { Button, Checkbox, FormControlLabel, LinearProgress, Radio, RadioGroup } from '@mui/material'
+import { Box, Button, Checkbox, FormControlLabel, LinearProgress, Radio, RadioGroup } from '@mui/material'
 import dayjs from 'dayjs'
 import { Entity, MegalodonInterface } from 'megalodon'
-import { HTMLAttributes } from 'react'
+import { SxProps, Theme } from '@mui/material/styles'
 import { FormattedMessage } from 'react-intl'
 
 type Props = {
   poll: Entity.Poll
   client: MegalodonInterface
   onRefresh: () => void
-} & HTMLAttributes<HTMLElement>
+  sx?: SxProps<Theme>
+}
 
 export default function Poll(props: Props) {
   if (props.poll.voted || props.poll.expired) {
@@ -35,13 +36,13 @@ function SimplePoll(props: Props) {
     }
   }
   return (
-    <div className={props.className + ' my-2'}>
+    <Box sx={[{ my: 1 }, ...(Array.isArray(props.sx) ? props.sx : [props.sx])]}>
       <RadioGroup name={props.poll.id}>
         {props.poll.options.map((option, index) => (
           <FormControlLabel key={index} value={option.title} control={<Radio id={option.title} size="small" />} label={option.title} />
         ))}
       </RadioGroup>
-      <div className="flex gap-2 items-center mt-2">
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mt: 1 }}>
         <Button size="small" color="secondary" onClick={vote} variant="outlined">
           <FormattedMessage id="timeline.status.poll.vote" />
         </Button>
@@ -51,8 +52,8 @@ function SimplePoll(props: Props) {
         <div>
           <time dateTime={props.poll.expires_at}>{dayjs(props.poll.expires_at).format('YYYY-MM-DD HH:mm:ss')}</time>
         </div>
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
 
@@ -72,13 +73,13 @@ function MultiplePoll(props: Props) {
   }
 
   return (
-    <div className={props.className + ' my-2'}>
+    <Box sx={[{ my: 1 }, ...(Array.isArray(props.sx) ? props.sx : [props.sx])]}>
       {props.poll.options.map((option, index) => (
         <div key={index}>
           <FormControlLabel control={<Checkbox id={option.title} size="small" />} label={option.title} />
         </div>
       ))}
-      <div className="flex gap-2 items-center mt-2">
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mt: 1 }}>
         <Button size="small" color="secondary" onClick={vote} variant="outlined">
           <FormattedMessage id="timeline.status.poll.vote" />
         </Button>
@@ -88,22 +89,24 @@ function MultiplePoll(props: Props) {
         <div>
           <time dateTime={props.poll.expires_at}>{dayjs(props.poll.expires_at).format('YYYY-MM-DD HH:mm:ss')}</time>
         </div>
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
 
 function PollResult(props: Props) {
   return (
-    <div className={props.className + ' my-2'}>
+    <Box sx={[{ my: 1 }, ...(Array.isArray(props.sx) ? props.sx : [props.sx])]}>
       {props.poll.options.map((option, index) => (
         <div key={index}>
-          <span className="pr-2">{percent(option.votes_count ?? 0, props.poll.votes_count)}%</span>
+          <Box component="span" sx={{ pr: 1 }}>
+            {percent(option.votes_count ?? 0, props.poll.votes_count)}%
+          </Box>
           <span>{option.title}</span>
           <LinearProgress variant="determinate" value={percent(option.votes_count ?? 0, props.poll.votes_count)} />
         </div>
       ))}
-      <div className="flex gap-2 items-center mt-2">
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mt: 1 }}>
         <Button size="small" color="secondary" onClick={props.onRefresh} variant="outlined">
           <FormattedMessage id="timeline.status.poll.refresh" />
         </Button>
@@ -119,8 +122,8 @@ function PollResult(props: Props) {
             <time dateTime={props.poll.expires_at}>{dayjs(props.poll.expires_at).format('YYYY-MM-DD HH:mm:ss')}</time>
           </div>
         )}
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
 

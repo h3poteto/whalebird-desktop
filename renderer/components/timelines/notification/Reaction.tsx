@@ -9,7 +9,8 @@ import { findAccount, findLink, ParsedAccount, accountMatch, findTag } from '@/u
 import { FaBarsProgress, FaHouse, FaPenToSquare, FaRetweet, FaStar } from 'react-icons/fa6'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { MouseEventHandler, useState } from 'react'
-import { Avatar, List, ListItemButton, Paper } from '@mui/material'
+import { Avatar, Box, List, ListItemButton, Paper } from '@mui/material'
+import { blue, orange } from '@mui/material/colors'
 import { useRouter } from 'next/router'
 import { invoke } from '@/utils/invoke'
 import { Account } from '@/db'
@@ -100,12 +101,12 @@ export default function Reaction(props: Props) {
   }
 
   return (
-    <div className="border-b border-gray-200 dark:border-gray-800 mr-2 py-1">
-      <div className="flex items-center">
+    <Box sx={{ borderBottom: 1, borderColor: 'content.border', mr: 1, py: 0.5 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ width: '56px' }}>{actionIcon(props.notification)}</div>
-        <div
-          className="cursor-pointer text-gray-950 dark:text-gray-300"
-          style={{ width: 'calc(100% - 56px)' }}
+        <Box
+          sx={{ cursor: 'pointer', color: 'content.primary', width: 'calc(100% - 56px)' }}
+
           onClick={() => openUser(props.notification.account.id)}
         >
           <span
@@ -121,10 +122,10 @@ export default function Reaction(props: Props) {
               )
             }}
           />
-        </div>
-      </div>
-      <div className="flex">
-        <div className="p-2 cursor-pointer" style={{ width: '56px' }}>
+        </Box>
+      </Box>
+      <Box sx={{ display: 'flex' }}>
+        <Box sx={{ p: 1, cursor: 'pointer', width: 56 }}>
           <Avatar
             src={status.account.avatar}
             onClick={() => openUser(status.account.id)}
@@ -132,29 +133,32 @@ export default function Reaction(props: Props) {
             style={{ width: '40px', height: '40px' }}
             alt={formatMessage({ id: 'timeline.status.avatar' }, { user: status.account.username })}
           />
-        </div>
-        <div
-          className="text-gray-600 dark:text-gray-500 break-all overflow-hidden"
-          style={{ width: 'calc(100% - 56px)' }}
+        </Box>
+        <Box
+          sx={{ color: 'content.secondary', wordBreak: 'break-all', overflow: 'hidden', width: 'calc(100% - 56px)' }}
+
           onContextMenu={onContextMenu}
           onClick={onClick}
         >
-          <div className="flex justify-between">
-            <div className="flex cursor-pointer" onClick={() => openUser(status.account.id)}>
-              <span
-                className="text-ellipsis break-all overflow-hidden"
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Box sx={{ display: 'flex', cursor: 'pointer' }} onClick={() => openUser(status.account.id)}>
+              <Box
+                component="span"
+                sx={{ textOverflow: 'ellipsis', wordBreak: 'break-all', overflow: 'hidden' }}
                 dangerouslySetInnerHTML={{ __html: emojify(status.account.display_name, status.account.emojis) }}
-              ></span>
-              <span className="text-ellipsis break-all overflow-hidden">@{status.account.acct}</span>
-            </div>
-            <div className="text-right cursor-pointer" onClick={openStatus}>
+              ></Box>
+              <Box component="span" sx={{ textOverflow: 'ellipsis', wordBreak: 'break-all', overflow: 'hidden' }}>
+                @{status.account.acct}
+              </Box>
+            </Box>
+            <Box sx={{ textAlign: 'right', cursor: 'pointer' }} onClick={openStatus}>
               <time dateTime={status.created_at}>{dayjs(status.created_at).format('YYYY-MM-DD HH:mm:ss')}</time>
-            </div>
-          </div>
+            </Box>
+          </Box>
           <div className="status-body">
             <Body
               status={status}
-              className="text-gray-600 dark:text-gray-500"
+              sx={{ color: 'content.secondary' }}
               spoilered={spoilered}
               setSpoilered={setSpoilered}
               onClick={statusClicked}
@@ -162,62 +166,67 @@ export default function Reaction(props: Props) {
           </div>
           {!spoilered && (
             <>
-              {status.poll && <Poll poll={status.poll} onRefresh={refresh} client={props.client} className="text-gray-600" />}
+              {status.poll && <Poll poll={status.poll} onRefresh={refresh} client={props.client} sx={{ color: 'grey.600' }} />}
               {status.card && <Card card={status.card} />}
               <Media media={status.media_attachments} sensitive={status.sensitive} openMedia={props.openMedia} />
             </>
           )}
-          <div className="fixed hidden context-menu z-50" id={`context-${status.id}`}>
-            <Paper className="rounded-md bg-white dark:bg-gray-800">
-              <List className="my-2 p-0">
-                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
+          <Box className="context-menu" sx={{ position: 'fixed', display: 'none', zIndex: 50 }} id={`context-${status.id}`}>
+            <Paper sx={{ borderRadius: 1.5, bgcolor: 'content.menu' }}>
+              <List sx={{ my: 1, p: 0 }}>
+                <ListItemButton sx={{ borderRadius: 0, py: 0.75, px: 1.5, fontSize: '0.875rem', lineHeight: '1.25rem' }} onClick={copyLink}>
                   <FormattedMessage id="timeline.status.context_menu.copy_link" />
                 </ListItemButton>
-                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
+                <ListItemButton
+                  sx={{ borderRadius: 0, py: 0.75, px: 1.5, fontSize: '0.875rem', lineHeight: '1.25rem' }}
+                  onClick={openStatus}
+                >
                   <FormattedMessage id="timeline.status.context_menu.open_detail" />
                 </ListItemButton>
               </List>
             </Paper>
-          </div>
-        </div>
-      </div>
-    </div>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   )
 }
+
+const iconStyle = { width: 16, marginLeft: 'auto', marginRight: 8 }
 
 const actionIcon = (notification: Entity.Notification) => {
   switch (notification.type) {
     case 'favourite': {
-      return <FaStar className="text-orange-500 w-4 mr-2 ml-auto" />
+      return <FaStar color={orange[500]} style={iconStyle} />
     }
     case 'reblog':
     case 'quote': {
-      return <FaRetweet className="text-blue-600 w-4 mr-2 ml-auto" />
+      return <FaRetweet color={blue[600]} style={iconStyle} />
     }
     case 'poll_expired':
     case 'poll_vote': {
-      return <FaBarsProgress className="text-blue-600 w-4 mr-2 ml-auto" />
+      return <FaBarsProgress color={blue[600]} style={iconStyle} />
     }
     case 'status': {
-      return <FaHouse className="text-blue-600 w-4 mr-2 ml-auto" />
+      return <FaHouse color={blue[600]} style={iconStyle} />
     }
     case 'update': {
-      return <FaPenToSquare className="text-blue-600 w-4 mr-2 ml-auto" />
+      return <FaPenToSquare color={blue[600]} style={iconStyle} />
     }
     case 'reaction':
     case 'emoji_reaction': {
       if (notification.reaction) {
         if (notification.reaction.url) {
           return (
-            <div className="w-5 mr-2 ml-auto">
+            <Box sx={{ width: 20, mr: 1, ml: 'auto' }}>
               <img src={notification.reaction.url} style={{ height: '18px' }} />
-            </div>
+            </Box>
           )
         } else {
           return (
-            <div className="w-5 mr-2 ml-auto">
+            <Box sx={{ width: 20, mr: 1, ml: 'auto' }}>
               <span dangerouslySetInnerHTML={{ __html: notification.reaction.name }} />
-            </div>
+            </Box>
           )
         }
       } else {
