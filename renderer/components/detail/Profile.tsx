@@ -8,21 +8,7 @@ import Followings from './profile/Followings'
 import Followers from './profile/Followers'
 import { findLink } from '@/utils/statusParser'
 import { Account } from '@/db'
-import {
-  Avatar,
-  Button,
-  IconButton,
-  List,
-  ListItem,
-  Popover,
-  PopoverContent,
-  PopoverHandler,
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader
-} from '@material-tailwind/react'
+import { Avatar, Button, IconButton, Menu, MenuItem, Tab, Tabs } from '@mui/material'
 import { domainFromAcct } from '@/utils/domain'
 import { invoke } from '@/utils/invoke'
 
@@ -36,7 +22,8 @@ type Props = {
 export default function Profile(props: Props) {
   const [user, setUser] = useState<Entity.Account | null>(null)
   const [relationship, setRelationship] = useState<Entity.Relationship | null>(null)
-  const [popoverDetail, setPopoverDetail] = useState(false)
+  const [detailAnchor, setDetailAnchor] = useState<HTMLElement | null>(null)
+  const [activeTab, setActiveTab] = useState('timeline')
   const [domain, setDomain] = useState<string | null>(null)
   const { formatMessage } = useIntl()
 
@@ -137,96 +124,94 @@ export default function Profile(props: Props) {
             <div className="flex items-end justify-between" style={{ marginTop: '-50px' }}>
               <Avatar
                 src={user.avatar}
-                size="xl"
                 variant="rounded"
+                sx={{ width: 74, height: 74 }}
                 alt={formatMessage({ id: 'profile.avatar' }, { user: user.username })}
               />
               <div className="flex gap-2">
                 {relationship.following ? (
-                  <Button color="red" onClick={() => unfollow(user.id)}>
+                  <Button variant="contained" color="error" onClick={() => unfollow(user.id)}>
                     <FormattedMessage id="profile.unfollow" />
                   </Button>
                 ) : (
-                  <Button color="blue" onClick={() => follow(user.id)}>
+                  <Button variant="contained" onClick={() => follow(user.id)}>
                     <FormattedMessage id="profile.follow" />
                   </Button>
                 )}
-                <Popover open={popoverDetail} handler={setPopoverDetail}>
-                  <PopoverHandler>
-                    <IconButton variant="outlined" color="teal" title={formatMessage({ id: 'profile.detail' })}>
-                      <FaEllipsisVertical />
-                    </IconButton>
-                  </PopoverHandler>
-                  <PopoverContent className="z-30">
-                    <List>
-                      <ListItem
-                        onClick={() => {
-                          openOriginal(user.url)
-                          setPopoverDetail(false)
-                        }}
-                      >
-                        <FormattedMessage id="profile.open_original" />
-                      </ListItem>
-                      {relationship.blocking ? (
-                        <ListItem
-                          onClick={() => {
-                            unblock()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.unblock" />
-                        </ListItem>
-                      ) : (
-                        <ListItem
-                          onClick={() => {
-                            block()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.block" />
-                        </ListItem>
-                      )}
-                      {relationship.muting ? (
-                        <ListItem
-                          onClick={() => {
-                            unmute()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.unmute" />
-                        </ListItem>
-                      ) : (
-                        <ListItem
-                          onClick={() => {
-                            mute()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.mute" />
-                        </ListItem>
-                      )}
-                      {relationship.domain_blocking ? (
-                        <ListItem
-                          onClick={() => {
-                            blockDomain()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.unblock_domain" values={{ server: domain }} />
-                        </ListItem>
-                      ) : (
-                        <ListItem
-                          onClick={() => {
-                            unblockDomain()
-                            setPopoverDetail(false)
-                          }}
-                        >
-                          <FormattedMessage id="profile.block_domain" values={{ server: domain }} />
-                        </ListItem>
-                      )}
-                    </List>
-                  </PopoverContent>
-                </Popover>
+                <IconButton
+                  color="secondary"
+                  title={formatMessage({ id: 'profile.detail' })}
+                  onClick={e => setDetailAnchor(e.currentTarget)}
+                >
+                  <FaEllipsisVertical />
+                </IconButton>
+                <Menu open={detailAnchor !== null} anchorEl={detailAnchor} onClose={() => setDetailAnchor(null)}>
+                  <MenuItem
+                    onClick={() => {
+                      openOriginal(user.url)
+                      setDetailAnchor(null)
+                    }}
+                  >
+                    <FormattedMessage id="profile.open_original" />
+                  </MenuItem>
+                  {relationship.blocking ? (
+                    <MenuItem
+                      onClick={() => {
+                        unblock()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.unblock" />
+                    </MenuItem>
+                  ) : (
+                    <MenuItem
+                      onClick={() => {
+                        block()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.block" />
+                    </MenuItem>
+                  )}
+                  {relationship.muting ? (
+                    <MenuItem
+                      onClick={() => {
+                        unmute()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.unmute" />
+                    </MenuItem>
+                  ) : (
+                    <MenuItem
+                      onClick={() => {
+                        mute()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.mute" />
+                    </MenuItem>
+                  )}
+                  {relationship.domain_blocking ? (
+                    <MenuItem
+                      onClick={() => {
+                        blockDomain()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.unblock_domain" values={{ server: domain }} />
+                    </MenuItem>
+                  ) : (
+                    <MenuItem
+                      onClick={() => {
+                        unblockDomain()
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.block_domain" values={{ server: domain }} />
+                    </MenuItem>
+                  )}
+                </Menu>
               </div>
             </div>
             <div className="pt-4">
@@ -255,35 +240,18 @@ export default function Profile(props: Props) {
             </div>
           </div>
           <div>
-            <Tabs value="timeline">
-              <TabsHeader
-                indicatorProps={{
-                  className:
-                    'bg-blue-gray-50 dark:bg-blue-gray-900 border-b-2 border-blue-400 dark:border-blue-600 shadow-none rounded-none'
-                }}
-              >
-                <Tab value="timeline">
-                  <FormattedMessage id="profile.timeline" />
-                </Tab>
-                <Tab value="followings">
-                  <FormattedMessage id="profile.followings" />
-                </Tab>
-                <Tab value="followers">
-                  <FormattedMessage id="profile.followers" />
-                </Tab>
-              </TabsHeader>
-              <TabsBody>
-                <TabPanel value="timeline">
-                  <Timeline client={props.client} account={props.account} user_id={props.user_id} openMedia={props.openMedia} />
-                </TabPanel>
-                <TabPanel value="followings">
-                  <Followings client={props.client} user_id={props.user_id} />
-                </TabPanel>
-                <TabPanel value="followers">
-                  <Followers client={props.client} user_id={props.user_id} />
-                </TabPanel>
-              </TabsBody>
+            <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth">
+              <Tab value="timeline" label={<FormattedMessage id="profile.timeline" />} />
+              <Tab value="followings" label={<FormattedMessage id="profile.followings" />} />
+              <Tab value="followers" label={<FormattedMessage id="profile.followers" />} />
             </Tabs>
+            <div className="p-4">
+              {activeTab === 'timeline' && (
+                <Timeline client={props.client} account={props.account} user_id={props.user_id} openMedia={props.openMedia} />
+              )}
+              {activeTab === 'followings' && <Followings client={props.client} user_id={props.user_id} />}
+              {activeTab === 'followers' && <Followers client={props.client} user_id={props.user_id} />}
+            </div>
           </div>
         </>
       )}

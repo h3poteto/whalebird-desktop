@@ -7,17 +7,7 @@ import { useRouter } from 'next/router'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Context } from '@/provider/i18n'
 import { useHotkeys } from 'react-hotkeys-hook'
-import {
-  Avatar,
-  Badge,
-  IconButton,
-  List,
-  ListItem,
-  ListItemPrefix,
-  Popover,
-  PopoverContent,
-  PopoverHandler
-} from '@material-tailwind/react'
+import { Avatar, Badge, IconButton, ListItemIcon, Menu, MenuItem } from '@mui/material'
 import Thirdparty from '../Thirdparty'
 import { useUnreads } from '@/provider/unreads'
 import { useAccounts } from '@/provider/accounts'
@@ -47,9 +37,9 @@ export default function Layout({ children }: LayoutProps) {
   const [openSettings, setOpenSettings] = useState(false)
   const [openThirdparty, setOpenThirdparty] = useState(false)
   const [style, setStyle] = useState<CSSProperties>({})
-  const [openPopover, setOpenPopover] = useState(false)
+  const [settingsAnchor, setSettingsAnchor] = useState<HTMLElement | null>(null)
+  const [accountMenu, setAccountMenu] = useState<{ anchor: HTMLElement; account: Account } | null>(null)
   const [theme, setTheme] = useState('theme-blue')
-  const [isDark, setIsDark] = useState(false)
 
   const { switchLang } = useContext(Context)
   const router = useRouter()
@@ -85,11 +75,6 @@ export default function Layout({ children }: LayoutProps) {
     }
   }, [])
 
-  useEffect(() => {
-    console.log('isDark', isDark)
-    document.body.className = isDark ? 'dark' : 'light'
-  }, [isDark])
-
   const closeNewModal = async () => {
     const acct = await db.accounts.toArray()
     setAccounts(acct)
@@ -103,12 +88,13 @@ export default function Layout({ children }: LayoutProps) {
     router.push(`/accounts/${id}`)
   }
 
-  const openContextMenu = (id: number, e: React.MouseEvent) => {
+  const openContextMenu = (account: Account, e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault()
-    document.getElementById(`${id}`).click()
+    setAccountMenu({ anchor: e.currentTarget, account })
   }
 
   const deleteAccount = async (account: Account) => {
+    setAccountMenu(null)
     removeAccount(account)
     await db.accounts.delete(account.id)
     const acct = await db.accounts.toArray()
@@ -149,12 +135,6 @@ export default function Layout({ children }: LayoutProps) {
       if (t && t.length > 0) {
         setTheme(t)
       }
-      const dark = localStorage.getItem('color-mode')
-      if (dark && dark === 'dark') {
-        setIsDark(true)
-      } else {
-        setIsDark(false)
-      }
       const proxyMode = localStorage.getItem('proxyMode')
       const proxyProtocol = localStorage.getItem('proxyProtocol')
       const proxyHost = localStorage.getItem('proxyHost')
@@ -170,38 +150,30 @@ export default function Layout({ children }: LayoutProps) {
           <div>
             {accounts.map(account => (
               <div key={account.id} className={selectedClassName(account.id)}>
-                <Popover>
-                  <PopoverHandler>
-                    <span id={`${account.id}`} />
-                  </PopoverHandler>
-                  <PopoverContent>
-                    <List className="py-2 px-0">
-                      <ListItem onClick={() => deleteAccount(account)} className="py-2 px-4 rounded-none">
-                        <ListItemPrefix>
-                          <FaTrash />
-                        </ListItemPrefix>
-                        <FormattedMessage id="accounts.remove" />
-                      </ListItem>
-                    </List>
-                  </PopoverContent>
-                </Popover>
-                <Badge className="mt-1" color="green" invisible={!(unreads[account.id.toString()] > 0)}>
+                <Badge className="mt-1" color="success" variant="dot" overlap="circular" invisible={!(unreads[account.id.toString()] > 0)}>
                   <Avatar
                     alt={account.domain}
                     src={account.avatar}
                     title={`${account.username}@${account.domain}`}
                     aria-label={`${account.username}@${account.domain}`}
-                    className="p-1"
+                    className="m-1"
                     onClick={() => openAccount(account.id)}
-                    onContextMenu={(e) => openContextMenu(account.id, e)}
+                    onContextMenu={e => openContextMenu(account, e)}
                   />
                 </Badge>
               </div>
             ))}
+            <Menu open={accountMenu !== null} anchorEl={accountMenu?.anchor} onClose={() => setAccountMenu(null)}>
+              <MenuItem onClick={() => deleteAccount(accountMenu.account)}>
+                <ListItemIcon>
+                  <FaTrash />
+                </ListItemIcon>
+                <FormattedMessage id="accounts.remove" />
+              </MenuItem>
+            </Menu>
             <div className="flex flex-col items-center">
               <IconButton
-                variant="text"
-                size="lg"
+                size="large"
                 onClick={() => setOpenNewModal(true)}
                 title={formatMessage({ id: 'accounts.new.title' })}
                 aria-label={formatMessage({ id: 'accounts.new.title' })}
@@ -212,46 +184,38 @@ export default function Layout({ children }: LayoutProps) {
             <NewAccount opened={openNewModal} close={closeNewModal} />
           </div>
           <div className="settings text-gray-400 flex flex-col items-center mb-2">
-            <Popover open={openPopover} handler={setOpenPopover}>
-              <PopoverHandler>
-                <IconButton
-                  variant="text"
-                  size="lg"
-                  title={formatMessage({ id: 'settings.title' })}
-                  aria-label={formatMessage({ id: 'settings.title' })}
-                >
-                  <FaGear className="text-gray-400 text-xl" />
-                </IconButton>
-              </PopoverHandler>
-              <PopoverContent>
-                <List className="py-2 px-0">
-                  <ListItem
-                    onClick={() => {
-                      setOpenSettings(true)
-                      setOpenPopover(false)
-                    }}
-                    className="py-2 px-4 rounded-none"
-                  >
-                    <ListItemPrefix>
-                      <FaGear />
-                    </ListItemPrefix>
-                    <FormattedMessage id="settings.title" />
-                  </ListItem>
-                  <ListItem
-                    onClick={() => {
-                      setOpenThirdparty(true)
-                      setOpenPopover(false)
-                    }}
-                    className="py-2 px-4 rounded-none"
-                  >
-                    <ListItemPrefix>
-                      <FaIdCard />
-                    </ListItemPrefix>
-                    <FormattedMessage id="thirdparty.title" />
-                  </ListItem>
-                </List>
-              </PopoverContent>
-            </Popover>
+            <IconButton
+              size="large"
+              title={formatMessage({ id: 'settings.title' })}
+              aria-label={formatMessage({ id: 'settings.title' })}
+              onClick={e => setSettingsAnchor(e.currentTarget)}
+            >
+              <FaGear className="text-gray-400 text-xl" />
+            </IconButton>
+            <Menu open={settingsAnchor !== null} anchorEl={settingsAnchor} onClose={() => setSettingsAnchor(null)}>
+              <MenuItem
+                onClick={() => {
+                  setOpenSettings(true)
+                  setSettingsAnchor(null)
+                }}
+              >
+                <ListItemIcon>
+                  <FaGear />
+                </ListItemIcon>
+                <FormattedMessage id="settings.title" />
+              </MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setOpenThirdparty(true)
+                  setSettingsAnchor(null)
+                }}
+              >
+                <ListItemIcon>
+                  <FaIdCard />
+                </ListItemIcon>
+                <FormattedMessage id="thirdparty.title" />
+              </MenuItem>
+            </Menu>
           </div>
         </aside>
         {children}

@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogBody, DialogHeader, Textarea, Typography } from '@material-tailwind/react'
+import { Button, Dialog, DialogContent, DialogTitle, TextField, Typography } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useEffect, useState } from 'react'
 import { FormattedMessage } from 'react-intl'
@@ -37,20 +37,20 @@ export default function EditMedia(props: Props) {
   }
 
   return (
-    <Dialog open={props.media !== undefined} handler={onClose} size="xl">
+    <Dialog open={props.media !== undefined} onClose={onClose} maxWidth="xl" fullWidth>
       {props.media && (
         <>
-          <DialogHeader>
+          <DialogTitle>
             <FormattedMessage id="compose.edit_media.title" />
-          </DialogHeader>
-          <DialogBody className="max-h-full max-w-full">
+          </DialogTitle>
+          <DialogContent>
             <div className="flex gap-2">
               <div className="w-1/4">
                 <Typography>
                   <FormattedMessage id="compose.edit_media.label" />
                 </Typography>
-                <Textarea id="description" rows={4} value={description} onChange={ev => setDescription(ev.target.value)} />
-                <Button className="mt-2" onClick={submit}>
+                <TextField id="description" multiline rows={4} value={description} onChange={ev => setDescription(ev.target.value)} />
+                <Button variant="contained" className="mt-2" onClick={submit}>
                   <FormattedMessage id="compose.edit_media.submit" />
                 </Button>
               </div>
@@ -58,10 +58,9 @@ export default function EditMedia(props: Props) {
                 <img src={props.media.preview_url} className="object-cover m-auto" />
               </div>
             </div>
-          </DialogBody>
+          </DialogContent>
         </>
       )}
-      <></>
     </Dialog>
   )
 }

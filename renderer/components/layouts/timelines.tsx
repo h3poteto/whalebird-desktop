@@ -1,5 +1,5 @@
 import { Account, db } from '@/db'
-import { Card, Chip, List, ListItem, ListItemPrefix, ListItemSuffix, Spinner } from '@material-tailwind/react'
+import { Chip, CircularProgress, List, ListItemButton, ListItemIcon, Paper } from '@mui/material'
 import generator, { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useState } from 'react'
@@ -21,6 +21,11 @@ TimelinesContext.displayName = 'TimelinesContext'
 
 export const useTimelines = () => {
   return useContext(TimelinesContext)
+}
+
+const sidebarItemStyle = {
+  '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.1)' },
+  '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: 'rgba(255, 255, 255, 0.2)' }
 }
 
 type LayoutProps = {
@@ -162,11 +167,11 @@ export default function Layout({ children }: LayoutProps) {
   if (!router.query.id) {
     return (
       <section className="flex h-screen w-full overflow-hidden">
-        <Card className="theme-text-primary sidebar w-64 theme-bg rounded-none timeline-scrollable overflow-y-hidden">
+        <Paper square elevation={0} className="theme-text-primary sidebar w-64 theme-bg timeline-scrollable overflow-y-hidden">
           <div className="flex justify-center items-center h-full">
-            <Spinner className="h-8 w-8" />
+            <CircularProgress size={32} color="inherit" />
           </div>
-        </Card>
+        </Paper>
         <TimelinesContext.Provider value={{ reloadMenu }}>{children}</TimelinesContext.Provider>
       </section>
     )
@@ -175,66 +180,68 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <section className="flex h-screen w-full overflow-hidden">
       <Jump opened={openJump} close={() => setOpenJump(false)} timelines={pages} />
-      <Card className="theme-text-primary sidebar w-64 theme-bg rounded-none timeline-scrollable overflow-y-hidden">
+      <Paper square elevation={0} className="theme-text-primary sidebar w-64 theme-bg timeline-scrollable overflow-y-hidden">
         <div className="max-w-full pl-4 mt-2 mb-4 my-profile">
           <p>{account?.username}</p>
           <p>@{account?.domain}</p>
         </div>
-        <List className="min-w-[64px]">
+        <List component="nav" className="min-w-[64px] p-2">
           {pages.concat(followRequests).map(page => (
-            <ListItem
+            <ListItemButton
+              sx={sidebarItemStyle}
               key={page.id}
               selected={router.asPath.includes(page.path)}
               onClick={() => router.push(page.path)}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap"
+              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
               title={page.title}
             >
-              <ListItemPrefix>{page.icon}</ListItemPrefix>
+              <ListItemIcon className="min-w-0 mr-4 text-inherit">{page.icon}</ListItemIcon>
               <span className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{page.title}</span>
               {(page.id === 'notifications' && unreads[account?.id?.toString()]) ||
               (page.id === 'follow_requests' && unreads[`${account.id.toString()}_follow_requests`]) ? (
-                <ListItemSuffix className="sidebar-toolchip">
+                <div className="sidebar-toolchip ml-auto">
                   <Chip
-                    value={unreads[account.id.toString()] || unreads[`${account.id.toString()}_follow_requests`]}
-                    variant="ghost"
-                    size="sm"
-                    className="rounded-full theme-text-primary theme-badge"
+                    label={unreads[account.id.toString()] || unreads[`${account.id.toString()}_follow_requests`]}
+                    size="small"
+                    className="theme-text-primary theme-badge"
                   />
-                </ListItemSuffix>
+                </div>
               ) : null}
-            </ListItem>
+            </ListItemButton>
           ))}
           {lists.map(list => (
-            <ListItem
+            <ListItemButton
+              sx={sidebarItemStyle}
               key={list.id}
               selected={router.asPath.includes(`list_${list.id}`)}
               onClick={() => router.push({ pathname: `/accounts/${router.query.id}/list_${list.id}` })}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap"
+              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
               title={list.title}
             >
-              <ListItemPrefix>
+              <ListItemIcon className="min-w-0 mr-4 text-inherit">
                 <FaList />
-              </ListItemPrefix>
+              </ListItemIcon>
               <div className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{list.title}</div>
-            </ListItem>
+            </ListItemButton>
           ))}
 
           {followedTags.map(tag => (
-            <ListItem
+            <ListItemButton
+              sx={sidebarItemStyle}
               key={tag.name}
               selected={router.asPath.includes(`tag_${tag.name}`)}
               onClick={() => router.push({ pathname: `/accounts/${router.query.id}/tag_${tag.name}` })}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap"
+              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
               title={tag.name}
             >
-              <ListItemPrefix>
+              <ListItemIcon className="min-w-0 mr-4 text-inherit">
                 <FaHashtag />
-              </ListItemPrefix>
+              </ListItemIcon>
               <div className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{tag.name}</div>
-            </ListItem>
+            </ListItemButton>
           ))}
         </List>
-      </Card>
+      </Paper>
       <TimelinesContext.Provider value={{ reloadMenu }}>{children}</TimelinesContext.Provider>
     </section>
   )

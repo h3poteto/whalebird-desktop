@@ -2,7 +2,7 @@ import { Entity } from 'megalodon'
 import { FaUserPlus } from 'react-icons/fa6'
 import { FormattedMessage, useIntl } from 'react-intl'
 import emojify from '@/utils/emojify'
-import { Avatar } from '@material-tailwind/react'
+import { Avatar } from '@mui/material'
 import { useRouter } from 'next/router'
 
 type Props = {

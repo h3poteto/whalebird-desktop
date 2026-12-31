@@ -10,7 +10,7 @@ import { FormattedMessage, useIntl } from 'react-intl'
 import { useRouter } from 'next/router'
 import { useState } from 'react'
 import { Account } from '@/db'
-import { Avatar, List, ListItem, Card as MaterialCard } from '@material-tailwind/react'
+import { Avatar, List, ListItemButton, Paper } from '@mui/material'
 
 type Props = {
   status: Entity.Status
@@ -106,16 +106,16 @@ export default function Conversation(props: Props) {
             </>
           )}
           <div className="fixed hidden context-menu z-50" id={`context-${status.id}`}>
-            <MaterialCard className="rounded-md bg-white dark:bg-gray-800">
+            <Paper className="rounded-md bg-white dark:bg-gray-800">
               <List className="my-2 p-0">
-                <ListItem className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
+                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={copyLink}>
                   <FormattedMessage id="timeline.status.context_menu.copy_link" />
-                </ListItem>
-                <ListItem className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
+                </ListItemButton>
+                <ListItemButton className="ground rounded-none py-1.5 px-3 text-sm" onClick={openStatus}>
                   <FormattedMessage id="timeline.status.context_menu.open_detail" />
-                </ListItem>
+                </ListItemButton>
               </List>
-            </MaterialCard>
+            </Paper>
           </div>
         </div>
       </div>
