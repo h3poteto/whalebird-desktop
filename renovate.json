@@ -1,17 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:base"
-  ],
+  "extends": ["config:base"],
   "prConcurrentLimit": 20,
   "prHourlyLimit": 20,
   "packageRules": [
     {
-      "groupName": "Next.js and React.js major",
-      "matchPackageNames": [
-        "next",
-        "react"
-      ],
+      "groupName": "Next.js major",
+      "matchPackageNames": ["next"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     }
