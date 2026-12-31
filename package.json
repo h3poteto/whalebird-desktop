@@ -63,7 +63,7 @@
     "nextron": "^10.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.0"
   },
   "resolutions": {
     "@mui/material/react-is": "^19.0.0",
