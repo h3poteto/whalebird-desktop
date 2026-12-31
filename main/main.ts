@@ -124,7 +124,19 @@ ipcMain.on('message', async (event, arg) => {
   event.reply('message', `${arg} World!`)
 })
 
+const isWebURL = (url: string): boolean => {
+  try {
+    return ['http:', 'https:'].includes(new URL(url).protocol)
+  } catch {
+    return false
+  }
+}
+
 ipcMain.handle('open-browser', (_event: IpcMainInvokeEvent, url: string) => {
+  if (!isWebURL(url)) {
+    console.warn(`Refused to open non-web URL: ${url}`)
+    return
+  }
   shell.openExternal(url)
 })
 
