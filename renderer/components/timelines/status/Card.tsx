@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { invoke } from '@/utils/invoke'
 import { Entity } from 'megalodon'
 
@@ -11,19 +12,31 @@ export default function Card(props: Props) {
   }
 
   return (
-    <div
-      className="flex border-inherit border border-solid border-gray-200 dark:border-gray-800 rounded-md w-full cursor-pointer overflow-hidden text-ellipsis mb-1"
+    <Box
+      sx={{
+        border: 1,
+        display: 'flex',
+        borderColor: 'content.border',
+        borderRadius: 1.5,
+        width: '100%',
+        cursor: 'pointer',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        mb: 0.5
+      }}
       onClick={openCard}
     >
       <div style={{ height: '60px', width: '60px' }}>
-        <img src={props.card.image} alt={props.card.title} className="w-full h-full" />
+        <Box component="img" src={props.card.image} alt={props.card.title} sx={{ width: '100%', height: '100%' }} />
       </div>
-      <div className="px-2" style={{ height: '60px', width: 'calc(100% - 60px)' }}>
-        <p className="text-ellipsis overflow-hidden w-full whitespace-nowrap">
+      <Box sx={{ px: 1, height: 60, width: 'calc(100% - 60px)' }}>
+        <Box component="p" sx={{ textOverflow: 'ellipsis', overflow: 'hidden', width: '100%', whiteSpace: 'nowrap' }}>
           <strong>{props.card.title}</strong>
-        </p>
-        <p className="text-ellipsis overflow-hidden w-full whitespace-nowrap">{props.card.description}</p>
-      </div>
-    </div>
+        </Box>
+        <Box component="p" sx={{ textOverflow: 'ellipsis', overflow: 'hidden', width: '100%', whiteSpace: 'nowrap' }}>
+          {props.card.description}
+        </Box>
+      </Box>
+    </Box>
   )
 }

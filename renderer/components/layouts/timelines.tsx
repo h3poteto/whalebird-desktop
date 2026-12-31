@@ -1,5 +1,5 @@
 import { Account, db } from '@/db'
-import { Chip, CircularProgress, List, ListItemButton, ListItemIcon, Paper } from '@mui/material'
+import { Box, Chip, CircularProgress, List, ListItemButton, ListItemIcon, Paper } from '@mui/material'
 import generator, { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useState } from 'react'
@@ -24,6 +24,10 @@ export const useTimelines = () => {
 }
 
 const sidebarItemStyle = {
+  overflow: 'hidden',
+  whiteSpace: 'nowrap',
+  p: 1.5,
+  borderRadius: 2,
   '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.1)' },
   '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: 'rgba(255, 255, 255, 0.2)' }
 }
@@ -166,46 +170,58 @@ export default function Layout({ children }: LayoutProps) {
 
   if (!router.query.id) {
     return (
-      <section className="flex h-screen w-full overflow-hidden">
-        <Paper square elevation={0} className="theme-text-primary sidebar w-64 theme-bg timeline-scrollable overflow-y-hidden">
-          <div className="flex justify-center items-center h-full">
+      <Box component="section" sx={{ display: 'flex', height: '100vh', width: '100%', overflow: 'hidden' }}>
+        <Paper
+          square
+          elevation={0}
+          className="theme-text-primary sidebar theme-bg timeline-scrollable"
+          sx={{ width: 256, overflowY: 'hidden' }}
+        >
+          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}>
             <CircularProgress size={32} color="inherit" />
-          </div>
+          </Box>
         </Paper>
         <TimelinesContext.Provider value={{ reloadMenu }}>{children}</TimelinesContext.Provider>
-      </section>
+      </Box>
     )
   }
 
   return (
-    <section className="flex h-screen w-full overflow-hidden">
+    <Box component="section" sx={{ display: 'flex', height: '100vh', width: '100%', overflow: 'hidden' }}>
       <Jump opened={openJump} close={() => setOpenJump(false)} timelines={pages} />
-      <Paper square elevation={0} className="theme-text-primary sidebar w-64 theme-bg timeline-scrollable overflow-y-hidden">
-        <div className="max-w-full pl-4 mt-2 mb-4 my-profile">
+      <Paper
+        square
+        elevation={0}
+        className="theme-text-primary sidebar theme-bg timeline-scrollable"
+        sx={{ width: 256, overflowY: 'hidden' }}
+      >
+        <Box className="my-profile" sx={{ maxWidth: '100%', pl: 2, mt: 1, mb: 2 }}>
           <p>{account?.username}</p>
           <p>@{account?.domain}</p>
-        </div>
-        <List component="nav" className="min-w-[64px] p-2">
+        </Box>
+        <List component="nav" sx={{ minWidth: 64, p: 1 }}>
           {pages.concat(followRequests).map(page => (
             <ListItemButton
               sx={sidebarItemStyle}
               key={page.id}
               selected={router.asPath.includes(page.path)}
               onClick={() => router.push(page.path)}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
+              className="sidebar-menu-item theme-text-primary"
               title={page.title}
             >
-              <ListItemIcon className="min-w-0 mr-4 text-inherit">{page.icon}</ListItemIcon>
-              <span className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{page.title}</span>
+              <ListItemIcon sx={{ minWidth: 0, mr: 2, color: 'inherit' }}>{page.icon}</ListItemIcon>
+              <Box component="span" className="sidebar-menu" sx={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                {page.title}
+              </Box>
               {(page.id === 'notifications' && unreads[account?.id?.toString()]) ||
               (page.id === 'follow_requests' && unreads[`${account.id.toString()}_follow_requests`]) ? (
-                <div className="sidebar-toolchip ml-auto">
+                <Box className="sidebar-toolchip" sx={{ ml: 'auto' }}>
                   <Chip
                     label={unreads[account.id.toString()] || unreads[`${account.id.toString()}_follow_requests`]}
                     size="small"
                     className="theme-text-primary theme-badge"
                   />
-                </div>
+                </Box>
               ) : null}
             </ListItemButton>
           ))}
@@ -215,13 +231,15 @@ export default function Layout({ children }: LayoutProps) {
               key={list.id}
               selected={router.asPath.includes(`list_${list.id}`)}
               onClick={() => router.push({ pathname: `/accounts/${router.query.id}/list_${list.id}` })}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
+              className="sidebar-menu-item theme-text-primary"
               title={list.title}
             >
-              <ListItemIcon className="min-w-0 mr-4 text-inherit">
+              <ListItemIcon sx={{ minWidth: 0, mr: 2, color: 'inherit' }}>
                 <FaList />
               </ListItemIcon>
-              <div className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{list.title}</div>
+              <Box className="sidebar-menu" sx={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                {list.title}
+              </Box>
             </ListItemButton>
           ))}
 
@@ -231,18 +249,20 @@ export default function Layout({ children }: LayoutProps) {
               key={tag.name}
               selected={router.asPath.includes(`tag_${tag.name}`)}
               onClick={() => router.push({ pathname: `/accounts/${router.query.id}/tag_${tag.name}` })}
-              className="sidebar-menu-item theme-text-primary overflow-hidden whitespace-nowrap p-3 rounded-lg"
+              className="sidebar-menu-item theme-text-primary"
               title={tag.name}
             >
-              <ListItemIcon className="min-w-0 mr-4 text-inherit">
+              <ListItemIcon sx={{ minWidth: 0, mr: 2, color: 'inherit' }}>
                 <FaHashtag />
               </ListItemIcon>
-              <div className="sidebar-menu text-ellipsis whitespace-nowrap overflow-hidden">{tag.name}</div>
+              <Box className="sidebar-menu" sx={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                {tag.name}
+              </Box>
             </ListItemButton>
           ))}
         </List>
       </Paper>
       <TimelinesContext.Provider value={{ reloadMenu }}>{children}</TimelinesContext.Provider>
-    </section>
+    </Box>
   )
 }

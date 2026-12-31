@@ -4,7 +4,8 @@ import { FaBookmark, FaEllipsis, FaFaceLaughBeam, FaReply, FaRetweet, FaStar } f
 import EmojiPicker from '@/components/EmojiPicker'
 import { Account } from '@/db'
 import { FormattedMessage, useIntl } from 'react-intl'
-import { IconButton, Menu, MenuItem } from '@mui/material'
+import { Box, IconButton, Menu, MenuItem } from '@mui/material'
+import { blue, grey, orange, red } from '@mui/material/colors'
 import { useState } from 'react'
 import { invoke } from '@/utils/invoke'
 
@@ -69,45 +70,45 @@ export default function Actions(props: Props) {
   }
 
   return (
-    <div className="flex gap-2">
+    <Box sx={{ display: 'flex', gap: 1 }}>
       <IconButton
         size="small"
         onClick={reply}
-        className="text-gray-400 text-base hover:text-gray-600"
+        sx={actionButtonStyle(grey[400])}
         title={formatMessage({ id: 'timeline.status.actions.reply' })}
       >
-        <FaReply className="w-4" />
+        <FaReply />
       </IconButton>
       <IconButton
         size="small"
         onClick={reblog}
-        className={`${retweetColor(props.status)} text-base hover:text-gray-600`}
+        sx={actionButtonStyle(retweetColor(props.status))}
         title={formatMessage({ id: 'timeline.status.actions.reblog' })}
       >
-        <FaRetweet className="w-4" />
+        <FaRetweet />
       </IconButton>
       <IconButton
         size="small"
         onClick={favourite}
-        className={`${favouriteColor(props.status)} text-base hover:text-gray-600`}
+        sx={actionButtonStyle(favouriteColor(props.status))}
         title={formatMessage({ id: 'timeline.status.actions.favourite' })}
       >
-        <FaStar className="w-4" />
+        <FaStar />
       </IconButton>
       <IconButton
         size="small"
         onClick={bookmark}
-        className={`${bookmarkColor(props.status)} text-base hover:text-gray-600`}
+        sx={actionButtonStyle(bookmarkColor(props.status))}
         title={formatMessage({ id: 'timeline.status.actions.bookmark' })}
       >
-        <FaBookmark className="w-4" />
+        <FaBookmark />
       </IconButton>
       {props.account.sns !== 'mastodon' && (
         <>
           <IconButton
             size="small"
             onClick={e => setEmojiAnchor(e.currentTarget)}
-            className="text-gray-400 hover:text-gray-600 text-base"
+            sx={actionButtonStyle(grey[400])}
             title={formatMessage({ id: 'timeline.status.actions.emoji_reaction' })}
           >
             <FaFaceLaughBeam />
@@ -119,10 +120,10 @@ export default function Actions(props: Props) {
       <IconButton
         size="small"
         onClick={e => setDetailAnchor(e.currentTarget)}
-        className="text-gray-400 hover:text-gray-600 text-base"
+        sx={actionButtonStyle(grey[400])}
         title={formatMessage({ id: 'timeline.status.actions.detail' })}
       >
-        <FaEllipsis className="w-4" />
+        <FaEllipsis />
       </IconButton>
       <Menu open={detailAnchor !== null} anchorEl={detailAnchor} onClose={() => setDetailAnchor(null)}>
         <MenuItem onClick={original}>
@@ -132,30 +133,32 @@ export default function Actions(props: Props) {
           <FormattedMessage id="timeline.status.report" values={{ user: `@${props.status.account.acct}` }} />
         </MenuItem>
       </Menu>
-    </div>
+    </Box>
   )
 }
 
+const actionButtonStyle = (color: string) => ({ color, fontSize: '1rem', '&:hover': { color: 'grey.600' } })
+
 const retweetColor = (status: Entity.Status) => {
   if (status.reblogged) {
-    return 'text-blue-600'
+    return blue[600]
   } else {
-    return 'text-gray-400'
+    return grey[400]
   }
 }
 
 const favouriteColor = (status: Entity.Status) => {
   if (status.favourited) {
-    return 'text-orange-400'
+    return orange[400]
   } else {
-    return 'text-gray-400'
+    return grey[400]
   }
 }
 
 const bookmarkColor = (status: Entity.Status) => {
   if (status.bookmarked) {
-    return 'text-red-500'
+    return red[500]
   } else {
-    return 'text-gray-400'
+    return grey[400]
   }
 }

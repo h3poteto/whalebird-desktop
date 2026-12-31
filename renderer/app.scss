@@ -1,6 +1,83 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.5;
+}
+
+body,
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1em;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+img,
+svg,
+video {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
 
 .emojione {
   display: inline-block;
@@ -124,6 +201,7 @@ button:focus {
 
 a {
   color: blue;
+  text-decoration: none;
 }
 
  a:hover {
@@ -131,225 +209,112 @@ a {
 }
 
 .theme-blue {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-indigo-800;
-    @apply to-indigo-700;
-  }
-
-  .theme-bg {
-    @apply bg-blue-950;
-  }
-
-  .theme-bg-secondary {
-    @apply bg-blue-900;
-  }
-
-  .theme-text-primary {
-    @apply text-blue-100;
-  }
-
-  .theme-text-subtle {
-    @apply text-blue-600;
-  }
-
-  .theme-badge {
-    @apply bg-blue-600;
-  }
-
-  .theme-enabled {
-    @apply text-blue-400;
-  }
-
-  .theme-enabled:hover {
-    @apply text-blue-600;
-  }
-
+  --theme-account-bg-from: #283593;
+  --theme-account-bg-to: #303f9f;
+  --theme-bg: #0b2a68;
+  --theme-bg-secondary: #0d47a1;
+  --theme-text-primary: #bbdefb;
+  --theme-text-subtle: #1e88e5;
+  --theme-badge: #1e88e5;
+  --theme-enabled: #42a5f5;
+  --theme-enabled-hover: #1e88e5;
 }
 
 .theme-orange {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-orange-900;
-    @apply to-orange-800;
-  }
-
-  .theme-bg {
-    @apply bg-deep-orange-900;
-  }
-
-  .theme-bg-secondary {
-    @apply bg-orange-900;
-  }
-
-  .theme-text-primary {
-    @apply text-deep-orange-100;
-  }
-
-  .theme-text-subtle {
-    @apply text-deep-orange-600;
-  }
-
-  .theme-badge {
-    @apply bg-deep-orange-600;
-  }
-
-  .theme-enabled {
-    @apply text-deep-orange-400;
-  }
-
-  .theme-enabled:hover {
-    @apply text-deep-orange-600;
-  }
+  --theme-account-bg-from: #e65100;
+  --theme-account-bg-to: #ef6c00;
+  --theme-bg: #bf360c;
+  --theme-bg-secondary: #e65100;
+  --theme-text-primary: #ffccbc;
+  --theme-text-subtle: #f4511e;
+  --theme-badge: #f4511e;
+  --theme-enabled: #ff7043;
+  --theme-enabled-hover: #f4511e;
 }
 
 .theme-purple {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-purple-900;
-    @apply to-purple-800;
-  }
-
-  .theme-bg {
-    @apply bg-deep-purple-900;
-  }
-
-  .theme-bg-secondary {
-    @apply bg-purple-900;
-  }
-
-  .theme-text-primary {
-    @apply text-deep-purple-100;
-  }
-
-  .theme-text-subtle {
-    @apply text-deep-purple-600;
-  }
-
-  .theme-badge {
-    @apply bg-deep-purple-600;
-  }
-
-  .theme-enabled {
-    @apply text-deep-purple-400;
-  }
-
-  .theme-enabled:hover {
-    @apply text-deep-purple-600;
-  }
+  --theme-account-bg-from: #4a148c;
+  --theme-account-bg-to: #6a1b9a;
+  --theme-bg: #311b92;
+  --theme-bg-secondary: #4a148c;
+  --theme-text-primary: #d1c4e9;
+  --theme-text-subtle: #5e35b1;
+  --theme-badge: #5e35b1;
+  --theme-enabled: #7e57c2;
+  --theme-enabled-hover: #5e35b1;
 }
 
 .theme-green {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-teal-900;
-    @apply to-teal-800;
-  }
-
-  .theme-bg {
-    @apply bg-green-900;
-  }
-
-  .theme-bg-secondary {
-    @apply bg-green-900;
-  }
-
-  .theme-text-primary {
-    @apply text-green-100;
-  }
-
-  .theme-text-subtle {
-    @apply text-green-600;
-  }
-
-  .theme-badge {
-    @apply bg-green-600;
-  }
-
-  .theme-enabled {
-    @apply text-green-400;
-  }
-
-  .theme-enabled:hover {
-    @apply text-green-600;
-  }
+  --theme-account-bg-from: #004d40;
+  --theme-account-bg-to: #00695c;
+  --theme-bg: #1b5e20;
+  --theme-bg-secondary: #1b5e20;
+  --theme-text-primary: #c8e6c9;
+  --theme-text-subtle: #43a047;
+  --theme-badge: #43a047;
+  --theme-enabled: #66bb6a;
+  --theme-enabled-hover: #43a047;
 }
 
 .theme-brown {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-gray-900;
-    @apply to-gray-800;
-  }
-
-  .theme-bg {
-    @apply bg-brown-900;
-  }
-
-  .theme-bg-secondary {
-    @apply bg-brown-900;
-  }
-
-  .theme-text-primary {
-    @apply text-brown-100;
-  }
-
-  .theme-text-subtle {
-    @apply text-brown-600;
-  }
-
-  .theme-badge {
-    @apply bg-brown-600;
-  }
-
-  .theme-enabled {
-    @apply text-brown-400;
-  }
-
-  .theme-enabled:hover {
-    @apply text-brown-600;
-  }
+  --theme-account-bg-from: #212121;
+  --theme-account-bg-to: #424242;
+  --theme-bg: #3e2723;
+  --theme-bg-secondary: #3e2723;
+  --theme-text-primary: #d7ccc8;
+  --theme-text-subtle: #6d4c41;
+  --theme-badge: #6d4c41;
+  --theme-enabled: #8d6e63;
+  --theme-enabled-hover: #6d4c41;
 }
 
 .theme-gray {
-  .theme-account-bg {
-    @apply bg-gradient-to-b;
-    @apply from-gray-900;
-    @apply to-gray-800;
-  }
+  --theme-account-bg-from: #212121;
+  --theme-account-bg-to: #424242;
+  --theme-bg: #263238;
+  --theme-bg-secondary: #263238;
+  --theme-text-primary: #cfd8dc;
+  --theme-text-subtle: #546e7a;
+  --theme-badge: #546e7a;
+  --theme-enabled: #78909c;
+  --theme-enabled-hover: #546e7a;
+}
 
-  .theme-bg {
-    @apply bg-blue-gray-900;
-  }
+.theme-account-bg {
+  background-image: linear-gradient(to bottom, var(--theme-account-bg-from), var(--theme-account-bg-to));
+}
 
-  .theme-bg-secondary {
-    @apply bg-blue-gray-900;
-  }
+.theme-bg {
+  background-color: var(--theme-bg);
+}
 
-  .theme-text-primary {
-    @apply text-blue-gray-100;
-  }
+.theme-bg-secondary {
+  background-color: var(--theme-bg-secondary);
+}
 
-  .theme-text-subtle {
-    @apply text-blue-gray-600;
-  }
+.theme-text-primary {
+  color: var(--theme-text-primary);
+}
 
-  .theme-badge {
-    @apply bg-blue-gray-600;
-  }
+.theme-text-subtle {
+  color: var(--theme-text-subtle);
+}
 
-  .theme-enabled {
-    @apply text-blue-gray-400;
-  }
+.theme-badge {
+  background-color: var(--theme-badge);
+}
 
-  .theme-enabled:hover {
-    @apply text-blue-gray-600;
-  }
+.theme-enabled {
+  color: var(--theme-enabled);
+}
+
+.theme-enabled:hover {
+  color: var(--theme-enabled-hover);
 }
 
 .dark {
   a {
-    @apply text-blue-400;
+    color: #42a5f5;
   }
 }
 

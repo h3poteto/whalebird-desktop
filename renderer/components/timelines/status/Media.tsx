@@ -1,4 +1,4 @@
-import { Button } from '@mui/material'
+import { Box, Button } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useState } from 'react'
 import { FaArrowUpRightFromSquare, FaEyeSlash } from 'react-icons/fa6'
@@ -19,37 +19,39 @@ export default function Media(props: Props) {
 
   if (props.media.length > 0) {
     return (
-      <div className="relative">
+      <Box sx={{ position: 'relative' }}>
         {sensitive ? (
-          <Button size="small" onClick={() => setSensitive(false)} variant="outlined" className="my-1" color="inherit">
+          <Button size="small" onClick={() => setSensitive(false)} variant="outlined" sx={{ my: 0.5 }} color="inherit">
             <FormattedMessage id="timeline.status.cw" />
           </Button>
         ) : (
           <>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <Box sx={{ mt: 1, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
               {props.media.map((media, key) => (
-                <div key={key} className="relative">
-                  <button
-                    className="absolute bg-gray-600 text-gray-200 top-1 left-1 p-1 rounded"
+                <Box key={key} sx={{ position: 'relative' }}>
+                  <Box
+                    component="button"
+                    sx={{ position: 'absolute', bgcolor: 'grey.600', color: 'grey.200', top: 4, left: 4, p: 0.5, borderRadius: 1 }}
                     onClick={() => setSensitive(true)}
                     title={formatMessage({ id: 'timeline.status.hide_media' })}
                   >
                     <FaEyeSlash />
-                  </button>
+                  </Box>
                   <Attachment attachment={media} openMedia={() => props.openMedia(props.media, key)} />
-                  <button
-                    className="absolute bg-gray-600 text-gray-200 top-1 right-1 p-1 rounded"
+                  <Box
+                    component="button"
+                    sx={{ position: 'absolute', bgcolor: 'grey.600', color: 'grey.200', top: 4, right: 4, p: 0.5, borderRadius: 1 }}
                     onClick={() => openMediaWindow(props.media[key].url)}
                     title={formatMessage({ id: 'timeline.status.open_media_window' })}
                   >
                     <FaArrowUpRightFromSquare />
-                  </button>
-                </div>
+                  </Box>
+                </Box>
               ))}
-            </div>
+            </Box>
           </>
         )}
-      </div>
+      </Box>
     )
   } else {
     return null
@@ -63,10 +65,11 @@ type AttachmentProps = {
 
 function Attachment(props: AttachmentProps) {
   return (
-    <img
+    <Box
+      component="img"
       src={props.attachment.preview_url}
-      className="mb-2 max-w-full cursor-pointer"
-      style={{ height: '144px' }}
+      sx={{ mb: 1, maxWidth: '100%', cursor: 'pointer', height: 144 }}
+
       alt={props.attachment.description}
       title={props.attachment.description}
       onClick={props.openMedia}

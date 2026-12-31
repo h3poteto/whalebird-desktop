@@ -1,4 +1,4 @@
-import { InputAdornment, Tab, Tabs, TextField } from '@mui/material'
+import { Box, InputAdornment, Tab, Tabs, TextField } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useRouter } from 'next/router'
 import { FormEvent, useEffect, useState } from 'react'
@@ -75,9 +75,9 @@ export default function Search(props: Props) {
 
   return (
     <>
-      <div className="flex timeline-wrapper">
-        <section className={`h-full ${timelineClass()}`}>
-          <div className="w-full theme-text-primary p-2 flex justify-center" style={{ height: '56px' }}>
+      <Box className="timeline-wrapper" sx={{ display: 'flex' }}>
+        <Box component="section" className={timelineClass()} sx={{ height: '100%' }}>
+          <Box className="theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'center', height: 56 }}>
             <form onSubmit={ev => submit(ev)}>
               <TextField
                 placeholder={formatMessage({ id: 'timeline.search' })}
@@ -94,13 +94,13 @@ export default function Search(props: Props) {
                 }}
               />
             </form>
-          </div>
+          </Box>
           <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth">
             <Tab value="statuses" label={<FormattedMessage id="search.statuses" />} />
             <Tab value="accounts" label={<FormattedMessage id="search.accounts" />} />
             <Tab value="hashtags" label={<FormattedMessage id="search.hashtags" />} />
           </Tabs>
-          <div className="overflow-y-auto" style={{ height: 'calc(100% - 56px - 48px)' }}>
+          <Box sx={{ overflowY: 'auto', height: 'calc(100% - 56px - 48px)' }}>
             {activeTab === 'statuses' && (
               <Statuses
                 statuses={results.statuses}
@@ -111,19 +111,19 @@ export default function Search(props: Props) {
               />
             )}
             {activeTab === 'accounts' && (
-              <div className="p-4">
+              <Box sx={{ p: 2 }}>
                 <Accounts users={results.accounts} loading={loading} />
-              </div>
+              </Box>
             )}
             {activeTab === 'hashtags' && (
-              <div className="p-4">
+              <Box sx={{ p: 2 }}>
                 <Hashtags hashtags={results.hashtags} loading={loading} />
-              </div>
+              </Box>
             )}
-          </div>
-        </section>
+          </Box>
+        </Box>
         <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
-      </div>
+      </Box>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import { db } from '@/db'
@@ -26,15 +27,15 @@ export default function Index() {
   }, [])
 
   return (
-    <div className="h-screen w-full flex justify-center items-center">
-      <div className="text-center text-gray-500 dark:text-gray-400">
-        <p className="mb-4">
+    <Box sx={{ height: '100vh', width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+      <Box sx={{ textAlign: 'center', color: 'content.tertiary' }}>
+        <Box component="p" sx={{ mb: 2 }}>
           <FormattedMessage id="main.no_accounts_title" />
-        </p>
-        <p className="text-sm">
+        </Box>
+        <Box component="p" sx={{ fontSize: '0.875rem', lineHeight: '1.25rem' }}>
           <FormattedMessage id="main.no_accounts_description" />
-        </p>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   )
 }

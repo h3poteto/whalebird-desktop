@@ -8,7 +8,8 @@ import Detail from '../detail/Detail'
 import { useRouter } from 'next/router'
 import Compose from '../compose/Compose'
 import { useHotkeys } from 'react-hotkeys-hook'
-import { CircularProgress, FormControlLabel, InputBase, Popover, Switch } from '@mui/material'
+import { Box, CircularProgress, FormControlLabel, InputBase, Popover, Switch } from '@mui/material'
+import { blueGrey } from '@mui/material/colors'
 import parse from 'parse-link-header'
 import { FaRotateRight, FaEllipsisVertical } from 'react-icons/fa6'
 
@@ -309,10 +310,10 @@ export default function Timeline(props: Props) {
   }
 
   return (
-    <div className="flex timeline-wrapper">
-      <section className={`h-full ${timelineClass()}`}>
-        <div className="w-full theme-bg theme-text-primary p-2 flex justify-between">
-          <div className="text-lg font-bold cursor-pointer" onClick={() => backToTop()}>
+    <Box className="timeline-wrapper" sx={{ display: 'flex' }}>
+      <Box component="section" className={timelineClass()} sx={{ height: '100%' }}>
+        <Box className="theme-bg theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'space-between' }}>
+          <Box sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', fontWeight: 700, cursor: 'pointer' }} onClick={() => backToTop()}>
             {props.timeline.match(/list_(\d+)/) ? (
               <>{list && list.title}</>
             ) : props.timeline.match(/tag_(\w+)/) ? (
@@ -320,28 +321,43 @@ export default function Timeline(props: Props) {
             ) : (
               <FormattedMessage id={`timeline.${props.timeline}`} />
             )}
-          </div>
-          <div className="text-xs flex">
+          </Box>
+          <Box sx={{ fontSize: '0.75rem', lineHeight: '1rem', display: 'flex' }}>
             <form onSubmit={ev => search(ev)}>
               <InputBase
                 placeholder={formatMessage({ id: 'timeline.search' })}
-                className="h-7 px-2 text-xs text-white border border-blue-gray-200 rounded-md"
+                sx={{
+                  border: 1,
+                  height: 28,
+                  px: 1,
+                  fontSize: '0.75rem',
+                  lineHeight: '1rem',
+                  color: 'common.white',
+                  borderColor: blueGrey[200],
+                  borderRadius: 1.5
+                }}
               />
             </form>
             <div>
-              <button className="text-gray-400 text-base py-2 px-2" title={formatMessage({ id: 'timeline.reload' })} onClick={reload}>
+              <Box
+                component="button"
+                sx={{ color: 'grey.400', fontSize: '1rem', py: 1, px: 1 }}
+                title={formatMessage({ id: 'timeline.reload' })}
+                onClick={reload}
+              >
                 <FaRotateRight />
-              </button>
+              </Box>
             </div>
-            <button
-              className="text-gray-400 text-base py-1 px-2"
+            <Box
+              component="button"
+              sx={{ color: 'grey.400', fontSize: '1rem', py: 0.5, px: 1 }}
               title={formatMessage({ id: 'timeline.options.title' })}
               onClick={e => setOptionsAnchor(e.currentTarget)}
             >
               <FaEllipsisVertical />
-            </button>
+            </Box>
             <Popover open={optionsAnchor !== null} anchorEl={optionsAnchor} onClose={() => setOptionsAnchor(null)}>
-              <div className="flex flex-col px-4 py-2">
+              <Box sx={{ display: 'flex', flexDirection: 'column', px: 2, py: 1 }}>
                 <FormControlLabel
                   control={<Switch checked={showBoosts} onChange={e => toggleShowBoosts(e.target.checked)} />}
                   label={formatMessage({ id: 'timeline.options.show_boosts' })}
@@ -350,11 +366,11 @@ export default function Timeline(props: Props) {
                   control={<Switch checked={showReplies} onChange={e => toggleShowReplies(e.target.checked)} />}
                   label={formatMessage({ id: 'timeline.options.show_replies' })}
                 />
-              </div>
+              </Box>
             </Popover>
-          </div>
-        </div>
-        <div className="overflow-x-hidden" style={{ height: 'calc(100% - 50px)' }}>
+          </Box>
+        </Box>
+        <Box sx={{ overflowX: 'hidden', height: 'calc(100% - 50px)' }}>
           {statuses.length > 0 ? (
             <Virtuoso
               style={{ height: `calc(100% - ${composeHeight}px)` }}
@@ -383,17 +399,17 @@ export default function Timeline(props: Props) {
               )}
             />
           ) : (
-            <div className="w-full pt-6" style={{ height: `calc(100% - ${composeHeight}px)` }}>
-              <CircularProgress size={24} className="block m-auto" />
-            </div>
+            <Box sx={{ width: '100%', pt: 3 }} style={{ height: `calc(100% - ${composeHeight}px)` }}>
+              <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+            </Box>
           )}
 
           <div ref={composeRef}>
             <Compose client={props.client} account={props.account} />
           </div>
-        </div>
-      </section>
+        </Box>
+      </Box>
       <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
-    </div>
+    </Box>
   )
 }

@@ -27,13 +27,13 @@ export default function Report(props: Props) {
       </DialogTitle>
       <DialogContent>
         <form>
-          <div className="block">
+          <div>
             <Typography>
               <FormattedMessage id="report.detail" />
             </Typography>
             <TextField id="comment" multiline rows={4} />
           </div>
-          <Button variant="contained" className="mt-2" onClick={submit}>
+          <Button variant="contained" sx={{ mt: 1 }} onClick={submit}>
             <FormattedMessage id="report.submit" />
           </Button>
         </form>

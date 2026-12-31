@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogContent, DialogTitle, TextField, Typography } from '@mui/material'
+import { Box, Button, Dialog, DialogContent, DialogTitle, TextField, Typography } from '@mui/material'
 import { Entity, MegalodonInterface } from 'megalodon'
 import { useEffect, useState } from 'react'
 import { FormattedMessage } from 'react-intl'
@@ -44,20 +44,20 @@ export default function EditMedia(props: Props) {
             <FormattedMessage id="compose.edit_media.title" />
           </DialogTitle>
           <DialogContent>
-            <div className="flex gap-2">
-              <div className="w-1/4">
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              <Box sx={{ width: '25%' }}>
                 <Typography>
                   <FormattedMessage id="compose.edit_media.label" />
                 </Typography>
                 <TextField id="description" multiline rows={4} value={description} onChange={ev => setDescription(ev.target.value)} />
-                <Button variant="contained" className="mt-2" onClick={submit}>
+                <Button variant="contained" sx={{ mt: 1 }} onClick={submit}>
                   <FormattedMessage id="compose.edit_media.submit" />
                 </Button>
-              </div>
-              <div className="w-3/4">
-                <img src={props.media.preview_url} className="object-cover m-auto" />
-              </div>
-            </div>
+              </Box>
+              <Box sx={{ width: '75%' }}>
+                <Box component="img" src={props.media.preview_url} sx={{ objectFit: 'cover', m: 'auto' }} />
+              </Box>
+            </Box>
           </DialogContent>
         </>
       )}

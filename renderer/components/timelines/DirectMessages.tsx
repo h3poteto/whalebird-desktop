@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Virtuoso } from 'react-virtuoso'
 import Conversation from './status/Conversation'
-import { CircularProgress } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 import { useRouter } from 'next/router'
 import Detail from '../detail/Detail'
 import { FaRotateRight } from 'react-icons/fa6'
@@ -135,19 +135,24 @@ export default function DirectMessages(props: Props) {
   }
 
   return (
-    <div className="flex timeline-wrapper">
-      <section className={`h-full ${timelineClass()}`}>
-        <div className="w-full theme-bg theme-text-primary p-2 flex justify-between">
-          <div className="text-lg font-bold cursor-pointer" onClick={() => backToTop()}>
+    <Box className="timeline-wrapper" sx={{ display: 'flex' }}>
+      <Box component="section" className={timelineClass()} sx={{ height: '100%' }}>
+        <Box className="theme-bg theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'space-between' }}>
+          <Box sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', fontWeight: 700, cursor: 'pointer' }} onClick={() => backToTop()}>
             <FormattedMessage id="timeline.direct_messages" />
-          </div>
-          <div className="w-64 text-xs text-right">
-            <button className="text-gray-400 text-base py-1 px-2" title={formatMessage({ id: 'timeline.reload' })} onClick={reload}>
+          </Box>
+          <Box sx={{ width: 256, fontSize: '0.75rem', lineHeight: '1rem', textAlign: 'right' }}>
+            <Box
+              component="button"
+              sx={{ color: 'grey.400', fontSize: '1rem', py: 0.5, px: 1 }}
+              title={formatMessage({ id: 'timeline.reload' })}
+              onClick={reload}
+            >
               <FaRotateRight />
-            </button>
-          </div>
-        </div>
-        <div className="timeline overflow-y-auto w-full overflow-x-hidden" style={{ height: 'calc(100% - 44px)' }}>
+            </Box>
+          </Box>
+        </Box>
+        <Box className="timeline" sx={{ overflowY: 'auto', width: '100%', overflowX: 'hidden', height: 'calc(100% - 44px)' }}>
           {directMessages.length > 0 ? (
             <Virtuoso
               style={{ height: '100%' }}
@@ -172,13 +177,13 @@ export default function DirectMessages(props: Props) {
               )}
             />
           ) : (
-            <div className="w-full pt-6" style={{ height: '100%' }}>
-              <CircularProgress size={24} className="block m-auto" />
-            </div>
+            <Box sx={{ width: '100%', pt: 3, height: '100%' }}>
+              <CircularProgress size={24} sx={{ display: 'block', m: 'auto' }} />
+            </Box>
           )}
-        </div>
-      </section>
+        </Box>
+      </Box>
       <Detail client={props.client} account={props.account} className="detail" openMedia={props.openMedia} />
-    </div>
+    </Box>
   )
 }

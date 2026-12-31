@@ -1,5 +1,5 @@
 import emojify from '@/utils/emojify'
-import { Avatar } from '@mui/material'
+import { Avatar, Box } from '@mui/material'
 import { Entity } from 'megalodon'
 import { useRouter } from 'next/router'
 
@@ -15,19 +15,22 @@ export default function User(props: Props) {
   }
 
   return (
-    <div className="border-b border-gray-200 dark:border-gray-700 mr-2 py-1">
-      <div className="flex" onClick={() => openUser(props.user.id)}>
-        <div className="p2 cursor-pointer" style={{ width: '56px' }}>
+    <Box sx={{ borderBottom: 1, borderColor: 'content.outline', mr: 1, py: 0.5 }}>
+      <Box sx={{ display: 'flex' }} onClick={() => openUser(props.user.id)}>
+        <Box sx={{ cursor: 'pointer', width: 56 }}>
           <Avatar src={props.user.avatar} sx={{ width: 48, height: 48 }} />
-        </div>
+        </Box>
         <div>
-          <p
-            className="text-gray-800 dark:text-gray-200"
+          <Box
+            component="p"
+            sx={{ color: 'content.emphasis' }}
             dangerouslySetInnerHTML={{ __html: emojify(props.user.display_name, props.user.emojis) }}
           />
-          <p className="text-gray-500">@{props.user.acct}</p>
+          <Box component="p" sx={{ color: 'grey.500' }}>
+            @{props.user.acct}
+          </Box>
         </div>
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
