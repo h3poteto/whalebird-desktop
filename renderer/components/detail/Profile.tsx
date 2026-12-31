@@ -269,7 +269,7 @@ export default function Profile(props: Props) {
             </Box>
           </Box>
           <div>
-            <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth">
+            <Tabs value={activeTab} onChange={(_, tab) => setActiveTab(tab)} variant="fullWidth" sx={{ bgcolor: 'content.hover' }}>
               <Tab value="timeline" label={<FormattedMessage id="profile.timeline" />} />
               <Tab value="followings" label={<FormattedMessage id="profile.followings" />} />
               <Tab value="followers" label={<FormattedMessage id="profile.followers" />} />
