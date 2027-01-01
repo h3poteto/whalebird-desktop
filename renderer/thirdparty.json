@@ -4,9 +4,31 @@
         "repository": "https://github.com/missive/emoji-mart",
         "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@emoji-mart/react"
     },
-    "@material-tailwind/react@2.1.10": {
+    "@emotion/cache@11.14.0": {
         "licenses": "MIT",
-        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@material-tailwind/react"
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@emotion/cache"
+    },
+    "@emotion/react@11.14.0": {
+        "licenses": "MIT",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@emotion/react"
+    },
+    "@emotion/server@11.11.0": {
+        "licenses": "MIT",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@emotion/server"
+    },
+    "@emotion/styled@11.14.1": {
+        "licenses": "MIT",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@emotion/styled"
+    },
+    "@mui/material-nextjs@9.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mui/material-ui",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@mui/material-nextjs"
+    },
+    "@mui/material@9.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mui/material-ui",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/@mui/material"
     },
     "Whalebird@6.3.1": {
         "licenses": "UNLICENSED",
@@ -27,6 +49,11 @@
         "licenses": "Apache-2.0",
         "repository": "https://github.com/dexie/Dexie.js",
         "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/dexie"
+    },
+    "dompurify@3.5.2": {
+        "licenses": "(MPL-2.0 OR Apache-2.0)",
+        "repository": "https://github.com/cure53/DOMPurify",
+        "path": "/home/runner/work/whalebird-desktop/whalebird-desktop/node_modules/dompurify"
     },
     "electron-serve@3.0.1": {
         "licenses": "MIT",
