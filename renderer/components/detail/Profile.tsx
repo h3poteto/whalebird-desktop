@@ -157,14 +157,16 @@ export default function Profile(props: Props) {
                   >
                     <FormattedMessage id="profile.open_original" />
                   </MenuItem>
-                  <MenuItem
-                    onClick={() => {
-                      setOpenListMemberships(true)
-                      setDetailAnchor(null)
-                    }}
-                  >
-                    <FormattedMessage id="profile.list_memberships" />
-                  </MenuItem>
+                  {props.account.sns !== 'pixelfed' && (
+                    <MenuItem
+                      onClick={() => {
+                        setOpenListMemberships(true)
+                        setDetailAnchor(null)
+                      }}
+                    >
+                      <FormattedMessage id="profile.list_memberships" />
+                    </MenuItem>
+                  )}
                   {relationship.blocking ? (
                     <MenuItem
                       onClick={() => {

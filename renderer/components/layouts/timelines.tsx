@@ -8,6 +8,7 @@ import { FaBell, FaBookmark, FaGlobe, FaHouse, FaList, FaStar, FaUsers, FaHashta
 import { useIntl } from 'react-intl'
 import Jump from '../Jump'
 import { useUnreads } from '@/provider/unreads'
+import { useLists } from '@/provider/lists'
 
 type Context = {
   reloadMenu: () => Promise<void>
@@ -47,9 +48,9 @@ export default function Layout({ children }: LayoutProps) {
   const router = useRouter()
   const { formatMessage } = useIntl()
   const { unreads, setUnreads } = useUnreads()
+  const { lists, reloadLists } = useLists()
 
   const [account, setAccount] = useState<Account | null>(null)
-  const [lists, setLists] = useState<Array<Entity.List>>([])
   const [followedTags, setFollowedTags] = useState<Array<Entity.Tag>>([])
   const [openJump, setOpenJump] = useState(false)
   const [client, setClient] = useState<MegalodonInterface>()
@@ -72,19 +73,7 @@ export default function Layout({ children }: LayoutProps) {
     if (!account) return
     const c = generator(account.sns, account.url, account.access_token, 'Whalebird')
     setClient(c)
-    const f = async () => {
-      const res = await c.getLists()
-      setLists(
-        res.data.sort((a, b) => {
-          if (a.title > b.title) {
-            return 1
-          } else {
-            return -1
-          }
-        })
-      )
-    }
-    f()
+    reloadLists(account).catch(err => console.error(err))
     const g = async () => {
       try {
         const res = await c.getFollowedTags()
@@ -225,7 +214,7 @@ export default function Layout({ children }: LayoutProps) {
               ) : null}
             </ListItemButton>
           ))}
-          {lists.map(list => (
+          {(lists[account?.id] ?? []).map(list => (
             <ListItemButton
               sx={sidebarItemStyle}
               key={list.id}

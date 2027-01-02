@@ -8,6 +8,7 @@ import { ThemeProvider } from '@mui/material/styles'
 import { ToastProvider } from '@/provider/toast'
 import { UnreadsProvider } from '@/provider/unreads'
 import { AccountsProvider } from '@/provider/accounts'
+import { ListsProvider } from '@/provider/lists'
 import { COLOR_MODE_STORAGE_KEY, theme } from '@/theme'
 
 export default function MyApp(props: AppProps) {
@@ -20,11 +21,13 @@ export default function MyApp(props: AppProps) {
           <ToastProvider>
             <UnreadsProvider>
               <AccountsProvider>
-                <AccountLayout>
-                  <TimelineLayout>
-                    <Component {...pageProps} />
-                  </TimelineLayout>
-                </AccountLayout>
+                <ListsProvider>
+                  <AccountLayout>
+                    <TimelineLayout>
+                      <Component {...pageProps} />
+                    </TimelineLayout>
+                  </AccountLayout>
+                </ListsProvider>
               </AccountsProvider>
             </UnreadsProvider>
           </ToastProvider>

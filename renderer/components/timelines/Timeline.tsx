@@ -1,4 +1,5 @@
 import { Account } from '@/db'
+import { useLists } from '@/provider/lists'
 import { Entity, MegalodonInterface, WebSocketInterface } from 'megalodon'
 import { useEffect, useState, useCallback, useRef, FormEvent } from 'react'
 import { Virtuoso } from 'react-virtuoso'
@@ -36,6 +37,9 @@ export default function Timeline(props: Props) {
   const [reached, setReached] = useState(false)
   const [showBoosts, setShowBoosts] = useState(true)
   const [showReplies, setShowReplies] = useState(true)
+
+  const { lists } = useLists()
+  const listTitle = lists[props.account.id]?.find(l => l.id === list?.id)?.title ?? list?.title
 
   const router = useRouter()
   const { formatMessage } = useIntl()
@@ -304,7 +308,7 @@ export default function Timeline(props: Props) {
         <Box className="theme-bg theme-text-primary" sx={{ width: '100%', p: 1, display: 'flex', justifyContent: 'space-between' }}>
           <Box sx={{ fontSize: '1.125rem', lineHeight: '1.75rem', fontWeight: 700, cursor: 'pointer' }} onClick={() => backToTop()}>
             {props.timeline.match(/list_(\d+)/) ? (
-              <>{list && list.title}</>
+              <>{listTitle}</>
             ) : props.timeline.match(/tag_(\w+)/) ? (
               <>{tag && `# ${tag.name}`}</>
             ) : (
