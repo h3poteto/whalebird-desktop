@@ -74,6 +74,7 @@
       "token_error": "認証に失敗しました。",
       "credential_error": "アクセストークンの確認に失敗しました。"
     },
+    "lists": "Lists",
     "remove": "削除"
   },
   "notification": {
@@ -222,6 +223,38 @@
   },
   "thirdparty": {
     "title": "サードパーティのライセンス"
+  },
+  "lists": {
+    "title": "Lists of {user}",
+    "add": "Add list",
+    "name": "List name",
+    "create": "Create",
+    "cancel": "Cancel",
+    "create_failed": "Failed to create the list",
+    "edit": "Edit",
+    "edit_title": "Edit {title}",
+    "back": "Back",
+    "save": "Save",
+    "update_failed": "Failed to update the list",
+    "members": "Members",
+    "no_members": "There are no members",
+    "load_more": "Load more",
+    "load_members_failed": "Failed to load members",
+    "search_users": "Search users you follow",
+    "search": "Search",
+    "search_failed": "Failed to search users",
+    "no_users_found": "No users found",
+    "add_member": "Add to the list",
+    "remove_member": "Remove from the list",
+    "add_member_failed": "Failed to add to the list. You may need to follow this user first",
+    "remove_member_failed": "Failed to remove from the list",
+    "delete_list": "Delete list",
+    "delete_confirm": "Delete this list?",
+    "delete": "Delete",
+    "delete_failed": "Failed to delete the list",
+    "close": "Close",
+    "empty": "There are no lists",
+    "load_failed": "Failed to load lists"
   },
   "list_memberships": {
     "title": "Add or Remove {user} from lists",
