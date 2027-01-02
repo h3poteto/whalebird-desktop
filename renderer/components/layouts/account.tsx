@@ -1,5 +1,5 @@
 import { CSSProperties, useContext, useEffect, useState } from 'react'
-import { FaGear, FaIdCard, FaPlus, FaTrash } from 'react-icons/fa6'
+import { FaGear, FaIdCard, FaList, FaPlus, FaTrash } from 'react-icons/fa6'
 import { Account, db } from '@/db'
 import NewAccount from '@/components/accounts/New'
 import Settings from '@/components/Settings'
@@ -10,6 +10,7 @@ import { useHotkeys } from 'react-hotkeys-hook'
 import { Avatar, Badge, Box, IconButton, ListItemIcon, Menu, MenuItem } from '@mui/material'
 import { grey } from '@mui/material/colors'
 import Thirdparty from '../Thirdparty'
+import Lists from '../lists/Lists'
 import { useUnreads } from '@/provider/unreads'
 import { useAccounts } from '@/provider/accounts'
 import { invoke } from '@/utils/invoke'
@@ -40,6 +41,7 @@ export default function Layout({ children }: LayoutProps) {
   const [style, setStyle] = useState<CSSProperties>({})
   const [settingsAnchor, setSettingsAnchor] = useState<HTMLElement | null>(null)
   const [accountMenu, setAccountMenu] = useState<{ anchor: HTMLElement; account: Account } | null>(null)
+  const [listsAccount, setListsAccount] = useState<Account | null>(null)
   const [theme, setTheme] = useState('theme-blue')
 
   const { switchLang } = useContext(Context)
@@ -178,6 +180,19 @@ export default function Layout({ children }: LayoutProps) {
               </Box>
             ))}
             <Menu open={accountMenu !== null} anchorEl={accountMenu?.anchor} onClose={() => setAccountMenu(null)}>
+              {accountMenu && accountMenu.account.sns !== 'pixelfed' && (
+                <MenuItem
+                  onClick={() => {
+                    setListsAccount(accountMenu.account)
+                    setAccountMenu(null)
+                  }}
+                >
+                  <ListItemIcon>
+                    <FaList />
+                  </ListItemIcon>
+                  <FormattedMessage id="accounts.lists" />
+                </MenuItem>
+              )}
               <MenuItem onClick={() => deleteAccount(accountMenu.account)}>
                 <ListItemIcon>
                   <FaTrash />
@@ -235,6 +250,7 @@ export default function Layout({ children }: LayoutProps) {
         {children}
         <Settings opened={openSettings} close={() => setOpenSettings(false)} reloadSettings={loadSettings} />
         <Thirdparty opened={openThirdparty} close={() => setOpenThirdparty(false)} />
+        {listsAccount && <Lists account={listsAccount} close={() => setListsAccount(null)} />}
       </Box>
     </Box>
   )
